@@ -6,7 +6,14 @@ Master intake complete. Read the entire [permanent product specification](docs/B
 
 The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. Wait for Prompt 04. No account or marketing features have been started.
 
-The [project summary](README.md) covers the first three stages, committed together in `b31aace`. The [12 build prompts](docs/BidScout_12_Build_Prompts.md) include the supplied Prompts 01–03 and proposed drafts for 04–12. Drafts require a numbered user message before implementation.
+The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
+
+## Account handover | 2026-12-30
+
+- The setup message was already applied. The owner’s decision after 01 recommends early 07A research for sparse supply. The audit found no confirmed pilot work within 75 km of Ottawa. Stages 02 and 03 were subsequently requested and passed. 07A remains open and can be requested separately. Do not begin 07B or 07C with a research-only request.
+- After 06, record actual feedback from five contractors separately from AI evaluations. No outreach is authorized by this handover.
+- At 20:50 UTC, `npm.cmd run worker -- status` showed 897 active notices and a fresh source last checked at 18:21 UTC. The earlier 902 count was time-specific. Local `GET /discover` returned HTTP 200. No fresh import or product stage was run for this handover.
+- Reference checks use SHA-256 for the original prompt file and master, plus verbatim comparison of the setup, all numbered blocks and both decision notes. The [handover](HANDOVER.md) records the hashes, startup commands, access requirements and next step.
 
 ## Instructions for future sessions
 

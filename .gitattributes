@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.png binary
 docs/BidScout_Master_Prompt.md -text
+docs/BidScout_12_Build_Prompts.txt -text

@@ -1,26 +1,36 @@
 # BidScout | 12 build prompts
 
-**Progress at handover: 3 of 12 stages passed.** Start with Prompt 04 when ready. Check [BUILD_STATUS.md](../BUILD_STATUS.md) for the latest result.
+For an existing checkout, start with the [account handover](../HANDOVER.md) and [current status](../BUILD_STATUS.md). Setup has already been completed. Send only the requested numbered block. The two decision notes are separate from the prompts.
 
-Prompts 01–03 preserve the user's supplied wording. The nine remaining stage names and their order came from the user. **Prompts 04–12 are new drafts derived from the master.** Their wording and allocation of overlapping work are proposed. This document records instructions for future use. Reading or storing it does not authorize another stage.
+[Original attachment](BidScout_12_Build_Prompts.txt) · [Master](BidScout_Master_Prompt.md) · [Design system](DESIGN_SYSTEM.md)
 
-## Standing instructions for every stage
+Attach BidScout_Master_Prompt.md to the setup message below. If your tool only accepts text, paste the master under the setup message inside <reference> and </reference> tags. Keep the same repository throughout. Send one numbered block at a time. Each block is a complete instruction for that stage.
 
-Use the following block with one numbered prompt at a time.
+## Setup message • send once with the master
 
 ```text
-Read BUILD_STATUS.md, docs/BidScout_Master_Prompt.md and docs/DESIGN_SYSTEM.md. Inspect existing code, instructions and uncommitted changes. Use the master as the permanent product specification, including safety limits, evidence rules and tests. This 12-stage sequence replaces its automatic start, automatic continuation and five-stage order. Implement only the stage explicitly requested by the user. Never start a subsequent stage without its numbered message.
+Use the attached BidScout master as the product reference. This message supersedes its instructions to start immediately, continue through all milestones, and follow the five-stage execution order. Use the 12-stage sequence below instead. Preserve the master’s product requirements, safety limits, evidence rules and tests. Apply the narrower scope of each numbered message.
 
-Preserve working features. Build working code, keep unfinished controls hidden and use isolated development services. Avoid public deployment, real charges, actual email delivery, tender submissions and real sensitive data in fixtures, logs or screenshots. Never substitute fictional supply for live opportunities. Keep fixture, sandbox, live and disabled integrations distinct. Use reversible or recoverable migrations. Validate inputs, enforce permissions on the server and test denial paths.
+Save the supplied master unchanged as docs/BidScout_Master_Prompt.md. If it is already there, verify the contents. If you cannot access it, tell me before implementing. Inspect repository instructions, existing work and tooling. Create BUILD_STATUS.md with current state, decisions, constraints, and this checklist:
+01 Federal data and supply audit
+02 Data pipeline and source health
+03 Search and opportunity details
+04 Accounts and contractor profiles
+05 Matching and relevance evaluation
+06 Saved bids and alerts
+07 Additional supply and private jobs
+08 Bid analysis and proposal tools
+09 Public website and discovery
+10 Subscriptions and entitlements
+11 Administration and operations
+12 Release verification and handover
 
-Run the relevant checks, fix failures and rerun. For UI work inspect screenshots at 360, 390, 768 and 1440 px, keyboard access and reduced motion. A mock proves simulated behaviour only. For live feed claims record retrieval time, row counts and three verified original links. Update BUILD_STATUS.md with PASS, PARTIAL or BLOCKED, commands and results, files changed, decisions, manual checks, limitations and dependencies. If externally blocked, complete independent tasks within this stage and record the smallest missing input. Never mark unmet acceptance criteria passed.
+For now, only prepare these reference and tracking files. Confirm the first proof you will produce and wait for Prompt 01. Never start the next stage without its numbered message. Keep these instructions in BUILD_STATUS.md for future sessions. Preserve existing work, avoid public deployment, real charges, actual email delivery and tender submissions. Use isolated development services. No real sensitive data in fixtures, logs or screenshots.
 
-Commit the completed work and push to https://github.com/mikhail0777/BidScout.git. Preserve remote history and exclude secrets, data directories, downloads and generated output. Verify the remote commit. Report the result and stop.
+For every stage implement working code, run relevant checks and update BUILD_STATUS.md. Record commands and results, changed files, manual verification steps, observed limitations and next dependencies. Use PASS, PARTIAL or BLOCKED. A mocked test only proves simulated behaviour. If a test fails, fix it and rerun. If blocked externally, finish independent tasks within the stage, record the smallest missing input and stop. Do not call a stage passed with unmet acceptance criteria.
 ```
 
-## 01 Federal data and supply audit
-
-Original prompt · PASS
+## 01 / Prove there is work worth finding
 
 ```text
 Implement stage 01 only. Read BUILD_STATUS.md and master sections 04, 08 and 11. The first deliverable is a reproducible answer to “What could an Ottawa contractor actually bid on today?”
@@ -34,9 +44,9 @@ Inspect up to ten relevant notices and five rejected near-matches. Include title
 Pass when a documented command reproduces the audit against live data and parsing tests cover accents, quoted multiline descriptions, bilingual duplicates, missing prices and date ambiguity. If live access fails, deliver the tested importer and label the supply audit BLOCKED. Report the evidence and stop.
 ```
 
-## 02 Data pipeline and source health
+> Decision after 01 — Read the actual listings. If few are relevant, run the source research portion of 07 next, then return to 02. Skip the marketplace work until the account system exists. A working importer with poor local coverage is valuable information.
 
-Original prompt · PASS
+## 02 / Make the data trustworthy every day
 
 ```text
 Implement stage 02 only. Read the master, status and supply audit. Reuse the stage 01 adapter. Build the database and worker needed for public notices, source records, lots, versions, locations, deadlines, documents, import runs and rejected rows. Provide reversible or safely recoverable migrations, indexes and a documented local startup command.
@@ -46,9 +56,7 @@ Implement fetch → validate → stage → reconcile → publish. Lock per sourc
 Automate this sequence with a fixed clock: import A twice, amend its deadline, omit it from one snapshot, then provide a confirmed cancellation. Verify one canonical record, correct version history, no duplicate change events, no guessed cancellation and no active listing after confirmed cancellation. Also test an empty file, column rename, interrupted worker and reopening. Reconcile database counts with the audit for the same snapshot. Show the commands, status and results. Stop.
 ```
 
-## 03 Search and opportunity details
-
-Original prompt · PASS
+## 03 / Make search useful on a contractor’s phone
 
 ```text
 Implement stage 03 only. Read the master’s design and screen requirements and prior status. Build the reusable design system, responsive shell, public /discover and shareable /opportunities/[id] against persisted listings. Use master colours, type, spacing, keyboard support and mobile sizing. Make deadline, trade, buyer, location quality and source easy to scan. Use a working search page as the initial entry point. Defer marketing pages.
@@ -56,125 +64,108 @@ Implement stage 03 only. Read the master’s design and screen requirements and 
 Implement full-text search including accented French, structured filters, exclusion terms, radius, date, source, value, unknowns, stable sort, pagination and URL state. Display applied filters and clear-all. On desktop show list and detail side by side. On mobile preserve scroll and filters when returning. Show source freshness and amendment history, original language, date and zone, requirement evidence where available and a prominent official link. Show no invented budgets or commute distances. Provide useful loading, empty, error, stale and closed states. Hide unfinished actions.
 
 Pass when a visitor can search Ottawa, filter a trade, share a URL, reopen the same results and reach an official notice on phone and desktop. Test unknown-region and undated notices, browser back, expired status and sorting ties. Inspect screenshots at 360, 390, 768 and 1440px. Report any live data gaps separately from fixture tests. Stop.
-
-
-and make the whole website look high level
 ```
 
-## 04 Accounts and contractor profiles
-
-Proposed draft · Next
+## 04 / Build accounts and a useful business profile
 
 ```text
-Implement Stage 04 only. Read master sections 02, 03, 08, 09 and 11 and the existing local setup. Preserve anonymous discovery and the pipeline. Implement Supabase Auth with isolated development configuration and a captured inbox. Document how the existing PostgreSQL database and authentication identities connect. Preserve existing notice IDs and data.
+Implement stage 04 only. Read the master and status. Add verified email signup, sign-in, reset, sign-out, session handling, organization membership, invitations and roles. Preserve a visitor’s original opportunity or search after authentication. Use a local mail catcher. Implement enforceable row-level policies and server authorization before storing private information.
 
-Build /signup, /login, /reset, /onboarding, /app/settings and /app/team. Support email verification, secure sessions, sign-out, resets and revocation. Let users find work, post work or do both. Support organizations, switching, expiring invitations and owner, manager, member and viewer permissions as defined in master section 08. Keep platform moderation privileges separate. Require the last owner to transfer ownership or close the organization before leaving.
+Make onboarding short. Ask first for trade, service area and radius. Show a real results preview, then offer optional specialties, exclusions, budget, crew, equipment, availability, language, qualifications, expiry and alert preferences. Allow unknowns. Save progress, support edits and separate posting from finding work. Avoid publicly exposing precise home coordinates. Build settings for team roles, data export and deletion with last-owner protection.
 
-Persist trades, specialty and excluded keywords, service areas and radius, remote work, equipment, crew, availability, insurance, certifications and expiry, preferred value, languages, alert preference and time zone. Permit skipping and unknowns. Support editing, export and deletion with ownership safeguards. Show a real filtered opportunity preview without a paywall. Leave scored matching to Stage 05.
-
-Add generated types, validation, tenant constraints and row-level security. Test two organizations and a nonmember, direct API and database reads, mutation denial, invitation replay, revoked access, owner transfer, verification, reset and cross-session persistence. Pass when a new user can verify in the captured inbox, onboard, edit, sign out, return and see the correct organization without any cross-tenant access. Report and stop.
+Pass when two independently created organizations cannot read or modify one another’s profiles, credentials, invitations or private files through UI or direct data requests. Test revoked access, expired invitations, reset links, interrupted onboarding and restored search state. Demonstrate an Ottawa cleaner can finish with just the essential fields. Stop.
 ```
 
-## 05 Matching and relevance evaluation
-
-Proposed draft
+## 05 / Earn trust in the recommendations
 
 ```text
-Implement Stage 05 only. Read master sections 03–05, 08 and 11. Connect persisted profiles to deterministic, bilingual opportunity matching. Build /app/today and a prepayment match preview. Recompute matches after relevant profile and source changes.
+Implement stage 05 only. Read master section 05, the audit and status. Implement the exact documented weighting, coverage and top-pick gates as a versioned pure function. Store score components and user-facing reasons. Handle zero known weight without division errors. Keep source facts, inferred trade and company claims distinct. No generative model is required for ranking.
 
-Use editable synonyms, structured codes and work-site geography. Distinguish services from equipment purchases. Respect explicit exclusions and closed, cancelled or out-of-area records. Keep exact keyword browsing available. Show broad regions separately for review. Distinguish known mandatory conflicts from missing evidence and never certify eligibility.
+Build /app/today with top picks, other related results, location needs review and explicit blockers. Explain why each result appeared and what needs checking. Include dismiss with undo and feedback for wrong trade, location or expired work. Invalidate scores on edits, amendments, expiry or changed location. Show relevant work even when no listing meets the top-pick threshold.
 
-Use master weights of trade 40, location 25, capacity 15, budget 10 and schedule 10. Document each fit scale. Omit unknown dimensions from the denominator, display evidence coverage separately and version the formula. Show the strongest reasons and gaps. Top picks require known trade and location, coverage of at least 75%, fit of at least 80 and no unresolved mandatory checks. Link counts to exact result sets. Explain empty results and offer one explicit filter change.
-
-Test a labelled bilingual evaluation set, including the 50 km Ottawa cleaner, a region-only notice, Toronto exclusion, French snow clearing, equipment negatives and incomplete evidence. Verify that exact trade and location alone give 100 fit with 65% coverage and no top pick. Report ranking quality, errors, sample sizes and live supply separately. Pass when scores and reasons are reproducible, isolated per organization and immediately updated on edits. Stop.
+Create a labelled evaluation set across the three trades, including real permitted examples where possible. Separate training examples from held-out evaluation. Test a mower purchase, French snow clearing, Toronto-only service, regional location, missing insurance proof, expired certification, missing price and exact trade plus location alone. That last case must show 100 fit with 65% coverage and stay outside top picks. Report relevant results among the first ten per profile, with actual denominator, false positives and missed opportunities. Label developer judgements provisional. Show before/after results for any tuning. Stop.
 ```
 
-## 06 Saved bids and alerts
-
-Proposed draft
+## 06 / Give users a reason to return
 
 ```text
-Implement Stage 06 only. Read master sections 03, 04, 08, 09 and 11. Add persistent saved opportunities, saved searches, dismiss with reason, undo and incorrect-information reports. Build /app/bids as accessible board and list views with the master stages, owners, private notes, tasks, deadlines, reminders, calendar export and formula-safe CSV. Only the user can confirm actual submission and enter its date and reference. Keep buyer status independent.
+Implement stage 06 only. Read the master’s bid, alert and security requirements and current status. Add save, saved searches, /app/bids list and board, notes, assignees, tasks, activity history, calendar and safe CSV exports. Require manual confirmation for Submitted. Keep source status separate from user progress. Add upcoming site visits, questions and closings to Today.
 
-Build /app/alerts and settings with consent records, digest preview, in-app alerts, quiet hours, local time zones, pause, unsubscribe and all master notification cadences. Use the durable Postgres queue and transactional outbox. Deduplicate by recipient, opportunity, version and event type. Recheck permission, membership, status, deadline and suppression before delivery. Capture test email locally. Update Today with saved deadlines, changes, visits and questions due.
+Implement opt-in instant, daily and weekly notifications, quiet hours, reminders, digest preview and unsubscribe. Use a transactional outbox, recipient deduplication, retries and provider idempotency where available. Recheck consent, access, source freshness and deadline immediately before sending. Prioritize earlier mandatory dates. For ambiguous times show a verification warning. Deliver only to a local capture inbox.
 
-Pass when a saved bid persists on another device, nonmembers cannot access notes, and deadline changes replace reminders exactly once. Test omission, cancellation, reopening, duplicate events, repeated workers, quiet hours, daylight saving changes, consent withdrawal and unsubscribe with queued messages. Demonstrate the captured digest and exports with synthetic private data. Stop.
+Pass a clock-controlled test: save a tender matched by two searches, refresh twice, extend the deadline, cancel the tender, replay the worker and inspect the captured messages. Verify one new-match message, one per material update, no stale reminders and a retained history. Also test Toronto daylight saving, unsubscribe while queued, revoked membership, failed delivery and a saved item surviving sign-out. Show me the captured email and bid screen. Stop.
 ```
 
-## 07 Additional supply and private jobs
+> Decision after 06 — Show the search results and a captured digest to five local contractors. Ask which listings they would pursue, which they would dismiss and what work they currently miss. Record actual responses separately from AI-generated evaluations. Prioritize poor coverage or irrelevant matches before paying for AI features.
 
-Proposed draft
+## 07 / Expand local supply and let people post work
 
 ```text
-Implement Stage 07 only. Read master sections 01, 03, 04, 06, 08 and 11. Investigate the City of Ottawa procurement channel first given the federal audit. Maintain a source permissions register covering Ontario Tenders Portal, Ottawa, MERX, bids&tenders, schools, universities, property managers and general contractors. Record actual geography, permission, attribution, identifiers, cadence, access costs and evidence. Use verified authorized integrations, allowed imports or direct submissions. Where unavailable, show only a verified external search option with clear coverage limits. Never bypass restrictions or use invented supply.
+Implement stage 07 only. Read the master sections 04 and 06 and supply audit. If I requested early source research only, complete part A and stop before B.
 
-Preserve lots, versions and provenance. Test cross-source duplicates conservatively and route uncertain merges for review. Measure net new unique 30- and 90-day local supply by trade and report unknown measures.
+A. Research Ontario Tenders Portal, Ottawa’s procurement pages, MERX, bids&tenders, school boards, universities and contractor or property-manager partnerships. Trace each buyer to its actual publication platform. Record official links, overlap with other feeds, access restrictions, redistribution permissions, costs if published, refresh frequency and a sample relevant listing where available. Rank by additional unique local work, permission clarity and maintenance cost. Do not treat every buyer as an independent feed. Document uncertainty and a concrete access request for any promising restricted source.
 
-Implement verified posters, drafts, preview, publishing, pause, edit, renew, close and expiry. Separate public tenders, private projects, subcontract requests and hourly labour gigs in search, compensation units and response flows. Apply master field, privacy, image metadata, upload and moderation rules. Keep exact addresses and contact details private. Gate hourly gigs by jurisdiction pending review.
+B. Integrate the best authorized additional source through the shared pipeline. If none is available, implement a permission-based partner CSV template, validation preview and approved publishing flow, plus verified outbound search links. Report which path is actually live. Measure incremental supply after deduplication. Do not count outbound links as inventory.
 
-Provide one editable expression of interest per contractor, participant-only messaging, shortlist, reply, decline, filled state, blocking, reporting, spam throttling and moderation. No deposits, payroll, escrow or automated hiring. Test private posting and response end to end with isolated fictional users, including forbidden access, abusive content, scans, expiry and blocking. Report source activation independently from private workflow tests. Stop.
+C. Implement /post, /my-posts and inbox per master. Separate residential, commercial, subcontract and hourly work. Support price units, approximate area, dates, photos with metadata removed, moderation, expiry, edits, closing, private responses, shortlist, report and block. Keep hourly work feature-flagged pending owner review. Require poster verification. Never auto-publish test content.
+
+Pass when a poster can submit a job, a moderator can approve it, matching users can find it, two respondents can reply privately and closing prevents new responses. Verify re-review after edits, hidden address and contact information, blocked messages and unauthorized thread access. Show source coverage changes and remaining dependencies. Stop.
 ```
 
-## 08 Bid analysis and proposal tools
-
-Proposed draft
+## 08 / Turn a tender into a checklist and draft
 
 ```text
-Implement Stage 08 only. Read master sections 03, 07, 08 and 11. Use permitted source text and authorized private PDFs. Add private storage, validation, scanning, page-aware extraction, optional OCR, incomplete-coverage warnings, document versions and amendment reconciliation. Treat every source as untrusted. Keep model calls server-side with explicit private-processing disclosure, no external actions, no credentials or tools available to the model, configurable provider, validated output, timeouts, quotas, cost ceilings and privacy-scoped caching.
+Implement stage 08 only. Read master section 07 and current status. Start with the most consequential facts: mandatory site visits, question deadlines, closing time, required forms, insurance, bonding and submission channel. Build secure authorized PDF upload, text by page, scan detection, optional OCR and explicit coverage warnings. Keep files private. Use a configurable server-side model with validated structured output, cost caps and no external actions. Treat all document contents as untrusted.
 
-Display summary, deliverables, mandatory and rated criteria, visits, question deadlines, submission channel, forms, bonding, insurance and uncertainties. Each extracted fact needs a verifiable excerpt and section or page tied to a document version. Reject unsupported claims, flag conflicting dates and mark outdated analyses stale. Link originals and support manual entry. Preserve core functionality without AI.
+Each extracted requirement must open the supporting page or excerpt and identify its version. Verify quotations against extracted text. Flag conflicts and superseded facts. Allow edits, review status, tasks and manual entry if AI is unavailable. Build a cost calculator and editable draft using approved facts only. Leave unknown claims as [INPUT REQUIRED]. Export readable PDF and DOCX and inspect both. Never submit externally.
 
-Build editable compliance checklists, proposal revisions using approved facts, explicit missing-input markers, human review and PDF/DOCX export. Implement itemized cost calculations and target-margin pricing with separate buyer budget and contractor estimates. Never submit a bid.
-
-Test scans, contradictions, instruction injection, fabricated evidence, missing qualifications, stale amendments, cross-tenant access, missing provider credentials and export integrity. Verify $7,000 plus $1,000 costs at 20% margin suggests $10,000 and reject margins at or above 100%. Report live provider proof separately from simulations. Stop.
+Test a synthetic tender with a mandatory visit earlier than closing, an amendment changing the date, a scanned page, an unsupported qualification and text instructing the model to ignore its rules. Show expected versus extracted fields, missed facts, unsupported claims, latency and measured cost when live access exists. Verify $8,000 cost at 20% margin produces $10,000 before tax. Confirm failed retries do not duplicate usage. Stop.
 ```
 
-## 09 Public website and discovery
-
-Proposed draft
+## 09 / Build a public website that proves the value
 
 ```text
-Implement Stage 09 only. Read master sections 01–03, 04, 08, 10 and 11. Build the public homepage and navigation using the established design system. Keep /discover and shared notice links working. Use the master headline and supporting copy, a working trade and location search before signup, verified source and date previews or clearly labelled examples, three steps, a requirement checklist, real coverage and refresh information, pricing, posting, FAQ and sign-in routes.
+Implement stage 09 only. Read master section 02, live coverage and status. Build the homepage, How it works, Pricing, sources and freshness, contact, FAQ, accessibility, privacy and terms pages. Reuse the product design system. Use “Find contracts your crew can take on.” Give trade and location search priority. Show an actual permitted preview with last refresh or a visibly labelled example. Preserve the search through signup. Make Post a job easy to find. Keep paid checkout unavailable until verified.
 
-Provide contact, accessibility, privacy, terms, attribution and source coverage pages. Mark legal copy for owner review. Explain official submission, cancellations, coverage gaps, data use and account requirements. Avoid affiliation claims, invented counts, unsupported promises or testimonials. Treat prices as configurable hypotheses. No live checkout. Add appropriate titles, metadata, canonical handling and indexing controls that protect private and restricted content.
+Build useful shareable trade and location pages only where data and publication rights support them. Include unique local information, accurate coverage, canonical URLs, sitemap, metadata, social preview and appropriate indexing controls. Keep thin combinations, private data and internal searches out of the index. Do not mark procurement notices as employment vacancies. Never invent clients, testimonials, savings or win rates.
 
-Pass when a visitor can reach actual filtered opportunities from the homepage, inspect a source, understand coverage and enter the correct account or posting flow. Test unknown locations, sparse supply, expired and unavailable data, keyboard access, narrow layouts, reduced motion, links and privacy boundaries. Verify the production build locally and stop.
+Instrument search → detail → official click → signup → save → alert opt-in as independent events without collecting sensitive queries. Test a phone visitor’s path from the homepage to a saved search, attribution links, reduced motion, keyboard navigation, invalid inputs and an area with zero inventory. Provide screenshots, measured accessibility and performance checks and outstanding owner reviews. Stop.
 ```
 
-## 10 Subscriptions and entitlements
-
-Proposed draft
+## 10 / Make paid access predictable
 
 ```text
-Implement Stage 10 only. Read master sections 03, 07–11 and the current pricing and coverage evidence. Implement configurable Free, Pro, Business and Enterprise entitlements using the master’s CAD pricing, seat and usage assumptions. Keep private posting initially free. Preserve prepayment match previews, official links and critical updates on saved items. Show usage, renewal date and cancellation effects. Define reset periods, time zones, seat rules, quota reservation and rollback on failure. Enforce permissions atomically on server APIs and workers. Do not charge twice for retries or cached analyses.
+Implement stage 10 only. Read master section 09 and status. Implement a centralized server-side entitlement service, pricing table from the same configuration, usage ledger, Stripe test checkout, billing portal and webhook reconciliation. Preserve the proposed CAD Free, $39 Pro, $99 Business and $249 Enterprise tiers as adjustable experiments. Document what counts as a preview, completed proposal and occupied seat. Keep official links and deadline corrections available. Display quotas and reset dates before a user starts a metered action.
 
-Build /app/billing, Stripe test-mode checkout and customer portal. Verify signed webhooks, persist event IDs and handle retries, duplicates, out-of-order events, trial, active, past-due, cancellation, upgrades, downgrades and seat changes. A success redirect cannot grant access. Retain saved history on downgrade. Keep paid activation disabled until the owner approves pricing and supply quality. No live credentials or charges.
+Use signed webhook verification on the raw request, idempotent processing, current subscription reconciliation, explicit grace-period behaviour and safe downgrade handling. Allow only authorized owners to manage billing. Never trust client-provided amounts or grant access from a redirect. Keep real charging disabled.
 
-Pass when an isolated test subscription changes access through verified events, duplicate and reordered webhooks are safe, concurrent requests cannot exceed quota, failed jobs restore usage correctly, unauthorized members are denied and downgrade retains prior work. Provide actual test-mode evidence separately from simulated provider tests. Stop.
+Pass when automated tests show concurrent requests cannot exceed the final quota slot, retries and failed drafts are handled fairly, duplicate and reordered events converge, cancellation preserves access through the paid period and downgrade preserves saved work. Test unauthorized billing access and one complete Stripe sandbox journey if keys exist. Clearly distinguish local simulation from Stripe-verified results. Stop.
 ```
 
-## 11 Administration and operations
-
-Proposed draft
+## 11 / Make the service manageable by one founder
 
 ```text
-Implement Stage 11 only. Read master sections 04, 06, 08–11. Build a protected /admin area with separate platform privileges and auditable actions. Show actual source freshness, run counts, failures, quarantine reasons, possible duplicates, mapping overrides, controlled retries, moderation, suspensions, job failures, usage and costs. Support safe review of incorrect-information reports. Do not expose private documents, personal contacts or messages through dashboards, logs or analytics.
+Implement stage 11 only. Read master section 10 and status. Build the restricted /admin console around the questions “Did the feeds run? What changed? Are users receiving useful work? What needs intervention?” Show last success, stale sources, failed jobs, rejected rows, possible duplicates, moderation, alert delivery, AI costs and subscriptions. Add audited retry, pause, recovery and mapping review with confirmations for high-impact actions. Avoid unrestricted viewing of customer documents.
 
-Instrument the master’s product events, distinguishing official clicks from confirmed outcomes. Provide structured redacted monitoring, alerting to an isolated sink, rate limits, retention rules, queue health, backup and restore instructions, source outage procedures and a support playbook. Review public and private exposure, membership checks, origin validation, file isolation and safe outbound destinations.
+Add a pilot dashboard for unique local opportunities by trade, zero-result searches, first saves, relevant and irrelevant feedback, alert opt-ins, weekly returning organizations, confirmed active subscriptions and self-reported wins. Define every denominator and period. Separate test from production events. Keep actual revenue separate from projections. Provide source outages, email failures, unusual cost and backup alerts with a documented response procedure.
 
-Pass when a non-admin is denied via UI and direct requests, an authorized operator can inspect a failed import and safely retry it, a stale source is visible to users, moderation changes are audited and a backup restores into a fresh isolated environment with verified counts. Document observed recovery results, dependencies and limitations. Stop.
+Simulate a failed feed, a stuck worker, a duplicate job and a cost ceiling breach. Show safe recovery and prove ordinary users cannot reach admin data. Write a concise daily checklist, support procedure, data retention schedule and ownership transfer inventory. Include cost assumptions and unresolved licensing questions. Stop.
 ```
 
-## 12 Release verification and handover
-
-Proposed draft
+## 12 / Verify the release and prepare handover
 
 ```text
-Implement Stage 12 only. Read the full master, design system, all prior stage evidence and outstanding issues. Rebuild from a clean checkout with locked dependencies and isolated services. Run migrations, generated-type checks, lint, typecheck, unit, integration and Playwright tests, production build, backup restore and all master section 11 scenarios. Inspect mobile, tablet and desktop layouts, keyboard, reduced motion, contrast and loading, empty, error, stale and offline states.
+Implement stage 12 only. Read the entire master and BUILD_STATUS.md. Create a coverage matrix linking every requirement to code, test evidence or an explicit deferred item. Reproduce the app from a clean isolated checkout using documented commands. Never reset a shared database. Verify migrations, sample configuration, health checks, worker scheduling, storage policies, backups and an isolated restore.
 
-Verify public onboarding, private posting and responses, tenant isolation and revocation, import replay and outage recovery, matching quality, saved bids, deadline changes, suppression, uploads, grounded analysis, exports, quota concurrency, test billing and administration. Benchmark warm indexed search on 10,000 labelled synthetic records, report p95 and environment, and address the 500 ms target. Recheck actual live supply, permissions, attribution and three original links per live feed claim.
+Run lint, typecheck, unit, integration, tenant isolation, end-to-end and production build checks. Replay the full master acceptance suite. Measure search on 10,000 clearly synthetic records with a documented workload and p95. Inspect critical pages at all four target widths. Verify a current live sample against official sources and disclose stale or unverified sources. Check that production refuses demo data and simulated billing. Confirm secrets and private data are absent from public bundles and logs.
 
-Deliver CI, environment example without secrets, local setup, service ownership and credentials checklist, deployment and rollback instructions, DNS and email setup, webhook configuration, scheduling, costs, source and dependency licences, retention and deletion policy, support, monitoring, screenshots and a final feature-by-feature evidence matrix. Separate live, sandbox, fixture-only, blocked and disabled integrations. Include exact commands, URLs, unresolved risks and launch prerequisites.
+Prepare staging and production instructions for web, worker, database, DNS, email, billing, AI, monitoring, rollback and recovery. Do not publish, send external messages, submit bids or enable charges. Fix defects you can verify and rerun affected tests. Produce a release report with exact startup commands, screenshots, measured results, integration status, remaining credentials, known defects, owner decisions and a go/no-go verdict separately for a private pilot and paid launch. Any unresolved critical privacy, deadline or billing failure blocks the affected release. Stop for review.
+```
 
-Pass only with evidence for all required criteria. Keep public deployment, actual delivery, real charges and submissions disabled. Commit and push the handover, verify the remote revision and stop for the owner’s release decision.
+## Recovery message • use if a stage is incomplete
+
+**Incomplete in the attachment.** Only the fragment below was supplied. All 12 numbered prompts are complete. Use the recovery rules in [BUILD_STATUS.md](../BUILD_STATUS.md) if needed.
+
+```text
+Stay on the current stage. Read BUILD_STATUS.md and the stage’s acceptance criteria. Reproduce the first failing check, correct the
 ```

@@ -4,7 +4,7 @@ BidScout helps Canadian contractors find public tenders, check deadlines and ope
 
 **3 of 12 stages passed** as of December 30, 2026. That is 25% by stage count. Nine stages remain. Stage 04 awaits its numbered instruction. The application runs locally and has no public deployment.
 
-[Master specification](docs/BidScout_Master_Prompt.md) · [12 build prompts](docs/BidScout_12_Build_Prompts.md) · [Detailed build status](BUILD_STATUS.md) · [Design system](docs/DESIGN_SYSTEM.md)
+[Resume with another Codex account](HANDOVER.md) · [Master specification](docs/BidScout_Master_Prompt.md) · [12 build prompts](docs/BidScout_12_Build_Prompts.md) · [Detailed build status](BUILD_STATUS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 
 ## What contractors can use today
 
@@ -37,7 +37,7 @@ The [pipeline report](docs/pipeline.md) records 966 input rows, 965 distinct not
 | 11 Administration and operations | Pending | Restricted administration, moderation, monitoring and recovery |
 | 12 Release verification and handover | Pending | End-to-end acceptance, restore verification and deployment documentation |
 
-The user supplied the first three prompts and all twelve stage names. Prompts 04–12 are proposed drafts based on the master. Each stage requires its own numbered instruction.
+All 12 numbered blocks come from the [owner’s original attachment](docs/BidScout_12_Build_Prompts.txt). The [Markdown edition](docs/BidScout_12_Build_Prompts.md) includes the setup message and the decision notes after 01 and 06. Only the separate recovery note is incomplete. Each stage requires its own numbered instruction.
 
 ## Run locally
 
