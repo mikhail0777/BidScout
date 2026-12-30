@@ -6,6 +6,8 @@ Master intake complete. Read the entire [permanent product specification](docs/B
 
 The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. Wait for Prompt 04. No account or marketing features have been started.
 
+The [project summary](README.md) covers the first three stages, committed together in `b31aace`. The [12 build prompts](docs/BidScout_12_Build_Prompts.md) include the supplied Prompts 01–03 and proposed drafts for 04–12. Drafts require a numbered user message before implementation.
+
 ## Instructions for future sessions
 
 - Commit completed project work and push it to `origin` at [mikhail0777/BidScout](https://github.com/mikhail0777/BidScout.git). The initial `main` commit captures Stages 01–03 together because the workspace had no earlier Git history. Verify the pushed commit and preserve existing remote work. Keep local database files, secrets, downloaded feeds, dependencies and build output out of Git.
