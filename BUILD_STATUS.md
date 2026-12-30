@@ -1,0 +1,94 @@
+# BidScout build status
+
+## Current state | Stage 03 PASS | 2026-12-30
+
+Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
+
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. Wait for Prompt 04. No account or marketing features have been started.
+
+## Instructions for future sessions
+
+- Commit completed project work and push it to `origin` at [mikhail0777/BidScout](https://github.com/mikhail0777/BidScout.git). The initial `main` commit captures Stages 01–03 together because the workspace had no earlier Git history. Verify the pushed commit and preserve existing remote work. Keep local database files, secrets, downloaded feeds, dependencies and build output out of Git.
+
+- For Steps 03–12, read [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) alongside the unchanged master as a mandatory visual specification. The master and 20 video examples are documented. Separate written premium requirements have not yet been located. Wait for the user's numbered instructions.
+
+- Follow the 12 stages below in order. This supersedes the master's immediate start, automatic continuation and five-stage order. Preserve its product requirements, safety limits, evidence rules and tests. Apply the narrower scope of each numbered message. Never begin a stage without its numbered message. Stop after each stage.
+- Inspect instructions, existing work and tooling before changes. Preserve existing work. Use isolated development services. No public deployment, real charges, actual email delivery or tender submissions. Keep real sensitive data out of fixtures, logs and screenshots.
+- Implement working code within each authorized stage. Use real integrations where required. Avoid placeholder features and nonfunctional controls. A mocked test proves only simulated behaviour.
+- Run relevant checks. Fix failures and rerun. Update this file after each stage with the current state, decisions, constraints, changed files, commands and results, manual verification steps, observed limitations and next dependencies.
+- Record PASS only when every acceptance criterion has evidence. Use PARTIAL for incomplete work or BLOCKED for external dependencies. If blocked, finish independent work within the stage, record the smallest missing input and stop. Check off only passed stages.
+
+## Checklist
+
+- [x] 01 Federal data and supply audit
+- [x] 02 Data pipeline and source health
+- [x] 03 Search and opportunity details
+- [ ] 04 Accounts and contractor profiles
+- [ ] 05 Matching and relevance evaluation
+- [ ] 06 Saved bids and alerts
+- [ ] 07 Additional supply and private jobs
+- [ ] 08 Bid analysis and proposal tools
+- [ ] 09 Public website and discovery
+- [ ] 10 Subscriptions and entitlements
+- [ ] 11 Administration and operations
+- [ ] 12 Release verification and handover
+
+## Stage 03 evidence | PASS
+
+**Scope and decisions.** Next.js App Router, strict TypeScript, Tailwind, locally hosted Source Sans 3, original compass and Ottawa illustration. Root redirects to /discover. A 224 px rail and side-by-side detail at desktop widths, full details on smaller screens and a mobile filter dialog with bottom navigation. Hidden future actions. Public reads use a restricted PostgreSQL role. The local server listens on 127.0.0.1:3000. No public deployment.
+
+**Changed files.** package.json, package-lock.json, tsconfig.json, .gitignore, next.config.mjs, postcss.config.mjs, eslint.config.mjs, playwright.config.ts, migrations/003_discovery.sql, worker/{db,local,review,pipeline}.ts, lib/{database,filters,search}.ts, app/ layouts, pages, components, icon and styles, public/ottawa.svg, tests/{discover.spec,search.integration}.ts, docs/discovery.md, docs/screenshots/*.png and BUILD_STATUS.md.
+
+**Checks and fixes.** Applied the read migration with `npm.cmd run db:migrate`. Adjusted TypeScript to 6.0.3 for framework lint compatibility. The npm dry run succeeds with peer warnings from React lint tooling under ESLint 10. Corrected initial CSS and environment type errors, checkbox feedback and immediate clear-then-sort behaviour. The accent test compares ordered notice IDs so the displayed query can retain its original spelling.
+
+- `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run build` and loopback `npm.cmd run start` passed.
+- `npm.cmd test` and `npm.cmd run test:db` passed all 20 regression results. `npm.cmd run test:search` passed 6 synthetic results including unknown locations, undated and expired records, numeric prices and stable ties. Local warm 10k test p95 was 41.3 ms over 20 timed queries on the final run.
+- `npm.cmd run test:web` passed 6 scenarios against persisted records, including link sharing, mobile scroll restoration and official notice navigation. Inspected screenshots at 360, 390, 768 and 1440 px. See [manual verification and screenshots](docs/discovery.md).
+
+**Data limits.** The December 30 import held 902 active notices. No structured budgets, 32 approximate work sites and 752 region-only records. Five mapped sites within 75 km of Ottawa. Zero mapped local pilot-trade results. Security gave a live end-to-end example. Dates use Ottawa time. Fallback links use the official search when the publisher supplies no verified direct URL. Excerpts cover notice text only, history begins at ingestion and distance is approximate. Browser tests used Chrome with resized viewports. No physical-device or hosted deployment claim. Next dependency is numbered Prompt 04.
+
+## Preparation evidence
+
+- Changed only `BUILD_STATUS.md`. No application code, services or Git repository initialized.
+- Windows blocked sandbox login with error 1385. Inspection succeeded outside the sandbox.
+- `Get-Location` and `Get-ChildItem -Force` showed an empty `C:\Personal\BidFlow`. Searches for AGENTS.md and BidScout files found none in the workspace. No parent AGENTS.md was found.
+- `git status --short --branch` exited 1 because the directory is outside a Git repository.
+- `Get-Command git,node,npm,python,docker` found Git, Node.js, npm and Python. Docker was unavailable on PATH. No stack selected.
+- Initially verified all 12 unchecked entries and recorded the missing master. Resolved during Stage 01.
+
+## Stage 01 evidence | PASS
+
+**Scope and decisions.** Local strict TypeScript CLI only, Node 26.13.0, npm 11.20.0, locked CSV parser and type tooling. No application, database, queues, deployment or outbound business actions. The initial workspace contained only this tracker. No Git repository was present.
+
+**Live proof.** On 2026-12-30 at 18:05:58 UTC, Open returned 963 rows including 63 elapsed deadlines. New returned 3. Complete returned 32,370. All had 67 columns. The audit screened 9 distinct domestic opportunities in Open plus one additional cleaning job in New. Ontario had one in Toronto. Ottawa and the 75 km radius had zero. There were zero new local postings in 30 days and two expired cleaning postings in 90 days. Ten inclusions and five exclusions were checked against original notice pages. Evidence, checksums and field mappings are in the linked report and source register.
+
+**Commands and outcomes**
+
+- `Get-FileHash` on the supplied and saved master matched before and after development.
+- `npm.cmd ci --ignore-scripts` succeeded from the lockfile. npm reported zero known vulnerabilities.
+- `npm.cmd run typecheck` passed after replacing a test helper incompatible with the ES2023 target.
+- `npm.cmd test` passed all 10 synthetic tests, including the offline CLI. These checks only demonstrate simulated behaviour.
+- `npm.cmd run audit -- --write` passed against live data. Initial default fetch requests returned HTTP 403. The identified BidScout client using Node HTTPS succeeded. No redirect following. Repeated after formatting and clean installation.
+- Read back the report and verified 10 included and 5 excluded examples, 15 official pages checked and distinct totals of 9, 10, 7 and 23 for Open, supplemented, 30-day and 90-day screens respectively.
+
+**Changed files.** BUILD_STATUS.md, .gitignore, package.json, package-lock.json, tsconfig.json, worker/{canadabuys,scope,review,audit}.ts, tests/adapter.test.ts, docs/{BidScout_Master_Prompt,supply-audit,sources,method}.md.
+
+**Manual verification.** Follow [the commands](docs/method.md). Compare UTC timestamps and digests before comparing totals. Open CN Tower, Sept-Îles and Dundurn from the report and compare solicitation, scope, work site and closing date. Confirm Dundurn counts once in the union. Confirm expired North Bay and equipment-only purchases stay excluded. Check both Ottawa historical links and run the local file option with a private CSV to confirm the offline label.
+
+**Limitations and dependencies.** Federal notices only. Results are conservative, based on reviewed locality points and bilingual service patterns. Unknown places require review. Link paths and field observations are dated, and live data can change. No inference about individual eligibility, undisclosed budgets or guaranteed work. Test cleaning first, with too little local evidence to market paid coverage. Investigate City of Ottawa via MERX only in an authorized later stage after verifying reuse permissions.
+
+## Stage 02 evidence | PASS
+
+**Decisions.** Local PostgreSQL 17.12 and PostGIS 3.7 on 127.0.0.1:55439 since Docker, Supabase CLI and a system PostgreSQL install were absent. Windows x64 startup only. The local operator owns the private .local directory. A dedicated SCRAM login controls refreshes. No public endpoint. The worker reuses the CanadaBuys parser, separates offline records, locks by source, validates and stages before atomic publication, and retains three compressed snapshots per source resource. The database stores the next scheduled check. See [operations, default thresholds, migration recovery and evidence](docs/pipeline.md).
+
+**Commands and results**
+
+- `npm.cmd ci --ignore-scripts`, `npm.cmd run db:start`, `npm.cmd run db:migrate` succeeded. A preliminary startup before SQL existed reported ENOENT. Applied both transactional migrations and verified a clean stop, dependency reinstall, restart and replay.
+- `npm.cmd run typecheck`, `npm.cmd test`, `npm.cmd run test:db` passed. 10 adapter tests and 10 pipeline test results. The lifecycle ran with fictional records and a fixed clock on real PostgreSQL. Transient HTTP failures were simulated. No external messages or submissions.
+- A twice, extended deadline, omission, confirmed cancellation and reopening yielded one A identity with created, deadline, cancelled and reopened events. No event for an omission. Missing remained pending and cancellation removed active eligibility. Empty input, renamed headers, malformed rows, excessive drop, contention, denied access, migration drift and termination before commit were tested. Recovery preserved the last publication.
+- Initial live refresh at 18:17:54.692 UTC received 966 rows and inserted 965 notices. `npm.cmd run worker -- retry` at 18:21:15.701 UTC returned 965 unchanged, no duplicate events. `npm.cmd run worker -- tick` skipped before the persisted due time. `npm.cmd run worker -- status` showed fresh, zero pending and 902 active notices across all trades after restart.
+- `npm.cmd run worker -- reconcile` matched all three SHA-256 digests, 112 audit cells and 15 official notice checks before and after restart. Open, supplemented, 30-day and 90-day Canada totals were 9, 10, 7 and 23. The Ottawa totals were 0, 0, 0 and 2. Historical comparisons use temporary SQL data only.
+
+**Changed files.** .gitignore, package.json, package-lock.json, migrations/{001_notices,002_provenance}.sql, worker/{canadabuys,db,local,cli,inputs,pipeline,reconcile}.ts, worker/publish.sql, tests/pipeline.integration.ts, docs/pipeline.md and BUILD_STATUS.md. Local binaries, credentials and database files stay ignored. Master and Stage 01 audit unchanged.
+
+**Manual verification and limitations.** Run db:start, worker status and both test suites as documented. Check no new versions after an unchanged retry, and compare the audit only for matching digests. Active counts change as closing instants pass. The public feed has no structured lot column. Numbered title labels are evidence and optional local IDs were tested separately. No live cancellation was fabricated. The daily foreground scheduler is available via `npm.cmd run worker -- schedule` and was not left running. Local database left running. No OS task, hosted Supabase, production rollout or cold restore tested. Wait for the user's numbered Prompt 03.

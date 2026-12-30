@@ -1,0 +1,10 @@
+node_modules/
+.audit/
+*.csv
+.env*
+.local/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
