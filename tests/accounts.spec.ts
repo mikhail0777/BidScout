@@ -54,7 +54,7 @@ test('verified accounts, Ottawa preview, tenant boundaries, membership lifecycle
   page: a,
   browser,
 }) => {
-  test.setTimeout(100000)
+  test.setTimeout(180000)
   a.setDefaultTimeout(5000)
   const b = await browser.newPage({ baseURL: host })
   b.setDefaultTimeout(5000)
@@ -109,6 +109,58 @@ test('verified accounts, Ottawa preview, tenant boundaries, membership lifecycle
     await submit(b, 'Save and continue')
     await expect(b.getByText('Posting profile saved')).toBeVisible()
     tenants.push(second)
+    await b.goto('/app/today')
+    await expect(b.getByText(/Choose Find work/)).toBeVisible()
+    await a.goto('/app/today')
+    await expect(a.getByRole('heading', { name: 'Today' })).toBeVisible()
+    await shot(a, 'today-cleaning')
+    await a.goto('/onboarding')
+    await a.locator('select[name=trade]').selectOption('Security')
+    await submit(a, 'Save and continue')
+    const snapshot = async () =>
+      (await admin.query('select notice,revision,result from team.scores where org=$1', [org])).rows
+    expect(await snapshot()).toHaveLength(0)
+    await a.goto('/app/today')
+    const card = a.locator('article').filter({ hasText: 'cb-93-52772025' })
+    await expect(card).toContainText('65% coverage')
+    await expect(card).toContainText('Limited information')
+    await expect(card).toContainText('100 fit')
+    for (const width of [1440, 768, 390, 360]) {
+      await a.setViewportSize({ width, height: 844 })
+      expect(await a.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      await a
+        .locator('.td-card')
+        .first()
+        .evaluate((el) => el.scrollIntoView({ block: 'start' }))
+      await a.screenshot({ path: '.audit/today-' + width + '.png' })
+      const report = await new AxeBuilder({ page: a })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+        .analyze()
+      expect(report.violations.map((v) => v.id)).toEqual([])
+    }
+    const saved = (await snapshot()).find((s) => s.result.coverage === 65)
+    expect(saved.result.parts.trade).toBe(1)
+    await card.locator('select').selectOption('Wrong location')
+    await card.getByRole('button', { name: 'Dismiss' }).click()
+    await expect(a.getByRole('status')).toContainText('Wrong location')
+    await expect(card).toHaveCount(0)
+    expect(
+      (
+        await b.request.post('/feedback', {
+          headers: { origin: host },
+          form: { org, id: saved.notice, revision: String(saved.revision), reason: 'Wrong trade' },
+          maxRedirects: 0,
+        })
+      ).status(),
+    ).toBe(403)
+    await a.reload()
+    await a.getByRole('status').getByText('Undo').click()
+    await expect(card).toBeVisible()
+    await a.setViewportSize({ width: 1440, height: 900 })
+    await a.goto('/onboarding')
+    await a.locator('select[name=trade]').selectOption('Commercial cleaning')
+    await submit(a, 'Save and continue')
+    expect(await snapshot()).toHaveLength(0)
     const invite = async () => {
       await a.goto('/app/team')
       await a.getByLabel('Email address').fill(two)

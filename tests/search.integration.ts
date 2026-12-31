@@ -86,6 +86,37 @@ test('public search in disposable PostgreSQL with 10,000 synthetic notices', asy
       const p95 = samples.sort((a, b) => a - b)[18]
       console.log('Warm 10k synthetic bilingual search including detail, 20 runs, p95 ms', p95)
       assert.ok(p95 < 500)
+      await t.test('synthetic score invalidation on changes and time expiry', async () => {
+        await db.query(`reset role;
+        insert into bid.import_runs(source,started,state,trigger_kind,limits) values('canadabuys',now(),'published','fixture','{}');
+        insert into bid.versions(notice,revision,run_id,hash,origin,data,status,published,trades)
+        select notice,2,2,'changed',origin,data,status,published,trades from bid.versions where notice=md5('1')::uuid;
+        create schema auth;
+        create table auth.sessions(id uuid,user_id uuid,not_after timestamptz);
+        insert into auth.sessions values(md5('session')::uuid,md5('member')::uuid,null);
+        select set_config('bid.session',md5('session'),false);
+        insert into team.profiles(org) values(md5('company')::uuid);
+        insert into team.members values(md5('company')::uuid,md5('member')::uuid,'demo@example.test','Owner')`)
+        const seed = `insert into team.scores values(md5('company')::uuid,md5('1')::uuid,1,'synthetic','{}',now()+interval '1 hour')`
+        for (const mutation of [
+          "update team.profiles set profile='{}'",
+          "insert into team.credentials(org) values(md5('company')::uuid)",
+          'update team.credentials set expiry=current_date',
+          "update bid.locations set locality='Elsewhere' where notice=md5('1')::uuid",
+          "update bid.deadlines set closes=now() where notice=md5('1')::uuid",
+          "update bid.source_records set missing_since=now() where notice=md5('1')::uuid",
+          "update bid.source_records set revision=2 where notice=md5('1')::uuid",
+        ]) {
+          await db.query(seed)
+          await db.query(mutation)
+          assert.equal((await db.query('select from team.scores')).rowCount, 0, mutation)
+        }
+        await db.query(seed)
+        await db.query('set role bid_app')
+        assert.equal((await db.query('select from team.scores')).rowCount, 1)
+        await db.query('reset role; update team.scores set valid_until=now(); set role bid_app')
+        assert.equal((await db.query('select from team.scores')).rowCount, 0)
+      })
     } finally {
       await db.end()
     }

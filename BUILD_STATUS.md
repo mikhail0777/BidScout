@@ -1,10 +1,10 @@
 # BidScout build status
 
-## Current state | Stage 04 PASS | 2026-12-30
+## Current state | Stage 05 PASS | 2026-12-30
 
 Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
 
-The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. Wait for numbered Prompt 05. No personalized scoring or marketing work has started.
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. Wait for numbered Prompt 06. Saved bids and alerts have not started.
 
 The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
 
@@ -33,7 +33,7 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [x] 02 Data pipeline and source health
 - [x] 03 Search and opportunity details
 - [x] 04 Accounts and contractor profiles
-- [ ] 05 Matching and relevance evaluation
+- [x] 05 Matching and relevance evaluation
 - [ ] 06 Saved bids and alerts
 - [ ] 07 Additional supply and private jobs
 - [ ] 08 Bid analysis and proposal tools
@@ -41,6 +41,18 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [ ] 10 Subscriptions and entitlements
 - [ ] 11 Administration and operations
 - [ ] 12 Release verification and handover
+
+## Stage 05 evidence | PASS | 2026-12-30
+
+**Scope and decisions.** Deterministic fit-1.2 with weights 40/25/15/10/10 and explicit unknowns, top-pick gates and requirements checks. Owners and managers can open /app/today, inspect fit, coverage, reasons and gaps, and dismiss or restore a notice revision. Protected scores are refreshed when Today loads. Profile, qualification, notice, deadline and work-site changes invalidate stored results. Scores expire by the closing instant or next Ottawa midnight. No automatic submissions, outreach, AI ranking or fixture listings.
+
+**Changes.** Added lib/{matching,today}.ts, app/today.tsx, app/today.css, app/feedback/route.ts, migrations/005_matching.sql, tests/{matching.test,relevance}.ts, docs/matching.md and docs/screenshots/today-*.png. Updated the workspace navigation and route, worker/db.ts migration list, package lint script, browser and search integration tests, README, HANDOVER and this tracker. Backed up the stopped local cluster with restricted permissions in .audit before migration. No historical migrations or import records changed.
+
+**Verification.** npm.cmd run db:stop, db:start, db:migrate and repeat migration succeeded. npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build passed. npm.cmd test passed 16 results, npm.cmd run test:db passed 10, npm.cmd run test:search passed 7 and npm.cmd run test:web passed 7 Chrome scenarios. The 10,000-row synthetic search p95 was 85.3 ms. Corrected a missing synthetic revision in the disposable database test. Fixed a wrapped Dismiss button and duplicate bilingual title presentation. Excluded advance notices, then narrowed a supply arrangement filter after it wrongly removed a genuine Ottawa RFP. Reran the affected checks. A 360 px official-site popup timed out on the final combined run. All six discovery scenarios passed on rerun with npm.cmd run test:web -- tests/discover.spec.ts and unchanged assertions.
+
+**Observed.** Reviewed 360, 390, 768 and 1440 px screenshots with Axe A/AA checks. Fictional organizations used the real local catalogue and captured mail. The Ottawa cleaner had no confirmed work at 50 km. Ottawa Security demonstrated 100 fit at 65% coverage, Limited information and no top pick. Tested persisted scores, tenant denial, profile change, dismissal, reload and undo. Controlled database tests simulated expiry, location changes and amendments. See [manual steps, before/after tuning and evaluation errors](docs/matching.md).
+
+**Limits.** Provisional developer labels only. Held-out cleaning 5/5, snow 4/5 and landscaping 6/6 among returned candidates up to ten each. One equipment lease false positive and three missed descriptions remain. Primarily synthetic cases, sparse federal coverage, approximate distances, text patterns only and no document analysis. Scores update on the next request. No hosted or physical-device verification. Stage 06 requires the owner's numbered instruction.
 
 ## Stage 04 evidence | PASS | 2026-12-30
 

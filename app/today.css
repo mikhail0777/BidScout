@@ -1,0 +1,267 @@
+.td {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.td .td-intro p,
+.td .td-card p {
+  margin: 8px 0;
+}
+.td summary {
+  justify-content: flex-start;
+  gap: 8px;
+  font-size: 15px;
+}
+.td details[open] summary svg {
+  transform: rotate(180deg);
+}
+.td .ac-note {
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.td-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0 32px;
+}
+.td-counts a {
+  padding: 16px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: block;
+  font-size: 14px;
+  line-height: 1.24;
+}
+.td-counts a:first-child {
+  background: var(--color-mint);
+  border-color: #bdded0;
+}
+.td-counts strong {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+.td section {
+  margin-bottom: 32px;
+  scroll-margin-top: 20px;
+}
+.td section h2 {
+  margin-bottom: 14px;
+}
+.td h2 span {
+  font-size: 15px;
+  background: #e7ede8;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+.td-empty {
+  color: var(--muted);
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: #eef2ef;
+}
+.td-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.td-head,
+.td-foot,
+.td-action,
+.td-facts,
+.td-facts span,
+.td-why li,
+.td-block,
+.td-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.td-head,
+.td-foot {
+  justify-content: space-between;
+  gap: 16px;
+}
+.td-head {
+  align-items: flex-start;
+}
+.td h3 {
+  font-size: 21px;
+  margin-top: 8px;
+}
+.td h3 a {
+  min-height: 44px;
+}
+.td-score {
+  min-width: 150px;
+  background: #eff8f3;
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #075342;
+}
+.td-score strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+}
+.td-score strong span {
+  font-weight: 600;
+  font-size: 16px;
+}
+.td-score div {
+  height: 5px;
+  background: #cadfd4;
+  margin: 8px 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.td-score i {
+  background: var(--color-brand);
+  display: block;
+  height: 100%;
+}
+.td-facts {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 12px 0;
+  margin: 12px 0 16px;
+  border-block: 1px solid var(--line);
+  font-size: 15px;
+}
+.td svg {
+  width: 18px;
+  height: 18px;
+}
+.td-why li {
+  margin: 6px 0;
+  align-items: flex-start;
+}
+.td-why svg {
+  margin-top: 3px;
+  color: var(--color-brand);
+}
+.td .td-card .td-gaps {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.td-check,
+.td-block {
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  background: #fff4d9;
+  color: #694600;
+  align-items: flex-start;
+}
+.td-block {
+  background: #fff0eb;
+  color: #90201b;
+}
+.td-check svg,
+.td-block svg {
+  margin-top: 3px;
+}
+.td dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+.td dt {
+  text-transform: capitalize;
+  color: var(--muted);
+  font-size: 14px;
+}
+.td dd {
+  font-weight: 650;
+}
+.td-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.td-action select {
+  font-size: 15px;
+}
+.td-action button {
+  padding: 0 8px;
+}
+.td .ac-note form {
+  margin-left: auto;
+}
+@media (max-width: 920px) {
+  .td-counts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .td-head {
+    flex-direction: column;
+  }
+  .td-score {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .td-score div {
+    width: 80px;
+  }
+  .td-score strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 560px) {
+  .td-card {
+    padding: 16px;
+  }
+  .td-foot {
+    gap: 4px;
+  }
+  .td .td-action {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .td .ac-note form {
+    width: auto;
+  }
+  .td-counts a {
+    padding: 12px;
+  }
+  .td-score div {
+    flex: auto;
+    min-width: 42px;
+    width: auto;
+  }
+  .td-score small {
+    width: 100%;
+  }
+}
+.td summary:before {
+  display: none;
+}
+.td-action button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.td .td-action select {
+  width: auto;
+  min-width: 0;
+}
+.td .td-intro {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.td .td-empty p {
+  margin: 8px 0;
+}
+.td .td-head h3 a {
+  line-height: 1.25;
+}

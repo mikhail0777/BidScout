@@ -1,3 +1,4 @@
+import { Today } from './today'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import {
@@ -399,6 +400,9 @@ export async function Profile({ view, q }: { view: string; q: Record<string, str
           <nav>
             {d && (
               <>
+                <Link href="/app/today" aria-current={view === 'today' ? 'page' : undefined}>
+                  <Compass /> Today
+                </Link>
                 <Link href="/app/settings" aria-current={view === 'settings' ? 'page' : undefined}>
                   <Building2 /> Profile
                 </Link>
@@ -411,7 +415,23 @@ export async function Profile({ view, q }: { view: string; q: Record<string, str
         </aside>
         <div className="ac-stack">
           <Notice code={q.notice} />
-          {!d || (first && d.edit && !q.preview) ? (
+          {view === 'today' && d ? (
+            !d.edit || d.profile.mode === 'Post work' ? (
+              <section className="ac-card">
+                <h1>Today</h1>
+                <p>
+                  {!d.edit
+                    ? 'Only owners and managers can use recommendations based on private qualifications.'
+                    : 'Choose Find work or Both to see recommendations.'}
+                </p>
+                <Link href={d.edit ? '/onboarding' : '/discover'}>
+                  {d.edit ? 'Edit service area' : 'Browse notices'}
+                </Link>
+              </section>
+            ) : (
+              <Today user={user} org={d.org} q={q} />
+            )
+          ) : !d || (first && d.edit && !q.preview) ? (
             <>
               <Basics data={d} />
               {!d && <Deletion data={null} />}

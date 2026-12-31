@@ -11,7 +11,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint app lib tests/discover.spec.ts tests/accounts.spec.ts worker/auth.ts",
+    "lint": "eslint app lib tests/discover.spec.ts tests/accounts.spec.ts tests/matching.test.ts tests/relevance.ts worker/auth.ts",
     "test:web": "playwright test",
     "test:search": "node --test tests/search.integration.ts",
     "db:start": "node worker/local.ts start",
