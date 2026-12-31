@@ -1,10 +1,10 @@
 # BidScout build status
 
-## Current state | Stage 07 PASS | 2026-12-30
+## Current state | Stage 08 PASS | 2026-12-30
 
 Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
 
-The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. [Saved bids and opt-in local alerts](docs/bids.md) are complete. [The local source review](docs/local-sources.md) and [private jobs and partner imports](docs/jobs.md) are complete. The five-contractor review is outstanding. Wait for a numbered instruction before Stage 08.
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. [Saved bids and opt-in local alerts](docs/bids.md) are complete. [The local source review](docs/local-sources.md) and [private jobs and partner imports](docs/jobs.md) are complete. [Tender checklists and proposal tools](docs/preparation.md) are complete locally. The five-contractor review is outstanding. Wait for a numbered instruction before Stage 09.
 
 The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
 
@@ -36,11 +36,23 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [x] 05 Matching and relevance evaluation
 - [x] 06 Saved bids and alerts
 - [x] 07 Additional supply and private jobs
-- [ ] 08 Bid analysis and proposal tools
+- [x] 08 Bid analysis and proposal tools
 - [ ] 09 Public website and discovery
 - [ ] 10 Subscriptions and entitlements
 - [ ] 11 Administration and operations
 - [ ] 12 Release verification and handover
+
+## Stage 08 evidence | PASS | 2026-12-30
+
+**Implementation.** [Bid preparation guide, synthetic evaluation and screenshots](docs/preparation.md). From an existing saved bid, owners and managers can read permitted notice text, upload authorized private PDFs, verify page excerpts, reconcile amendments, review or enter facts, create team tasks, estimate costs and edit reviewed proposal revisions. Downloads require a current, manually reviewed revision. No external submission. Core features work without model access.
+
+**Changes.** Migration 008 adds five tenant-scoped tables linked to saved bids. Added app/app/prepare, app/prepare, the bid entry point and structured account export, lib/{document-process,preparation,prepare-store,tender-model}.ts, worker/{db.ts,documents.py,requirements.txt,ocr-data.py}, tests/{tender.py,preparation.test.ts,prepare.spec.ts}, Playwright and lint coverage, guides and handover. Tested the migration on a disposable database first. Made a restricted cold backup in .audit/cold-08 before db:start and db:migrate. Auth returned HTTP 200 after restart. No source refresh, public deployment or external delivery.
+
+**Results.** Windows x64, Node 26.13, Python 3.13, Chrome and PostgreSQL 17.12. Passed typecheck, lint, production build, test (22), test:db (10), test:search (7), test:alerts (2), test:jobs (1) and test:web (8). Total 50. Warm 10,000-record search p95 was 40.7 ms across 20 runs. Fixed the isolated process environment type and superseded the duplicate mandatory classification of a replaced site visit. Verified owner access, read and write denial from a second organization, exports, tasks, notice ingestion and axe/layout at 360, 390, 768 and 1440 px.
+
+**Manual verification.** In Bids choose a saved item and open Checklist & draft. Compare the versioned excerpts, check the original documents, approve scope, add verified company details, save a price, review the draft and export it. The synthetic tender moved a mandatory March 4 visit to March 6 before the March 15 close. All 13 categories appeared. The safety instruction missed with OCR off was recovered on page two with real local English/French Tesseract. Example extraction took 192 ms without OCR and 395 ms with OCR. The injected instruction did not trigger a submission. No unsupported qualification entered the draft. Both exports retained [INPUT REQUIRED] and $10,000 before tax for $8,000 at 20% margin. Inspected one-page PDF via Poppler and DOCX via python-docx and Chrome docx-preview.
+
+**Limitations.** Model transport and response tests used simulations. A live local model, live model latency and measured inference cost remain unavailable. The PostgreSQL ledger test recorded zero usage on failure and cancellation, then one successful unit after retry and replay. Compute allowances are internal caps. No charges. OCR needs optional local packages. Review scans, tables, conflicts and existing tasks manually. Windows-only document environment. Native Word pagination, dedicated malware scanning and production isolation remain unverified. No contractor interviews. Stop here pending numbered instruction 09.
 
 ## Stage 07 evidence | PASS | 2026-12-30
 
@@ -52,7 +64,7 @@ The [project summary](README.md) covers the first three stages, committed togeth
 
 **Acceptance.** Four temporary verified accounts used local Auth and Mailpit. Browser and direct requests exercised an isolated job database, private draft photos, stripped EXIF, address rejection, review, search, two respondents, edited interest, shortlisting, blocking, reports, suspension, reinstatement, re-review, closure and expiry. Cross-thread access failed through both HTTP and restricted SQL. A simulated partner agreement enabled a CSV preview and a separate approval. Duplicate screening and permission expiry were verified. No test listing was published to the persistent catalogue. See [manual checks and pictures](docs/jobs.md).
 
-**Remaining dependencies.** The account owner must designate a moderator and secure partner or platform rights. The hourly allowlist is empty pending jurisdiction review. Photos require human review for visible details. Automated contact screening is heuristic. Exact town and trade discovery is separate from tender scoring and digests. No dedicated malware scanner, hosted verification, real contractor feedback or outreach. Stage 08 has not started.
+**Remaining dependencies.** The account owner must designate a moderator and secure partner or platform rights. The hourly allowlist is empty pending jurisdiction review. Photos require human review for visible details. Automated contact screening is heuristic. Exact town and trade discovery is separate from tender scoring and digests. No dedicated malware scanner, hosted verification, real contractor feedback or outreach.
 
 ## Stage 06 evidence | PASS | 2026-12-30
 

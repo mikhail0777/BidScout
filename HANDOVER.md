@@ -1,6 +1,6 @@
 # Resume BidScout with another Codex account
 
-**Stages 01–07 passed. Stage 08 awaits a numbered request.** This is an existing project. The setup message has already been applied. Keep the same repository and skip setup when resuming.
+**Stages 01–08 passed. Stage 09 awaits a numbered request.** This is an existing project. The setup message has already been applied. Keep the same repository and skip setup when resuming.
 
 ## 1. Open the project
 
@@ -27,10 +27,10 @@ A source ZIP is useful for review and backup. Use the Git checkout for ongoing c
 ## 2. Paste this into the new Codex session
 
 ```text
-Resume the existing BidScout project in this workspace. Read AGENTS.md, HANDOVER.md, BUILD_STATUS.md, docs/BidScout_Master_Prompt.md, docs/BidScout_12_Build_Prompts.md and docs/DESIGN_SYSTEM.md. Inspect Git status, origin and the last commit. The owner’s 12-stage sequence overrides automatic execution in the master. Setup and Stages 01–07 are complete. Preserve existing work, use isolated local services and commit and push future completed work to https://github.com/mikhail0777/BidScout.git. Do not deploy publicly, charge anyone, deliver real email or submit bids. For now only confirm the current state, identify any missing access and wait for my numbered prompt. Do not start development or repeat setup.
+Resume the existing BidScout project in this workspace. Read AGENTS.md, HANDOVER.md, BUILD_STATUS.md, docs/BidScout_Master_Prompt.md, docs/BidScout_12_Build_Prompts.md and docs/DESIGN_SYSTEM.md. Inspect Git status, origin and the last commit. The owner’s 12-stage sequence overrides automatic execution in the master. Setup and Stages 01–08 are complete. Preserve existing work, use isolated local services and commit and push future completed work to https://github.com/mikhail0777/BidScout.git. Do not deploy publicly, charge anyone, deliver real email or submit bids. For now only confirm the current state, identify any missing access and wait for my numbered prompt. Do not start development or repeat setup.
 ```
 
-Then send the **08 / Turn a tender into a checklist and draft** block from the [12 build prompts](docs/BidScout_12_Build_Prompts.md#08--turn-a-tender-into-a-checklist-and-draft) in a separate message when ready. The decision notes after 01 and 06 remain relevant. The separate recovery note is truncated in the original. If work is interrupted, use the last recorded acceptance evidence in [BUILD_STATUS.md](BUILD_STATUS.md) and stay on the authorized stage.
+Then send the **09 / Build a public website that proves the value** block from the [12 build prompts](docs/BidScout_12_Build_Prompts.md#09--build-a-public-website-that-proves-the-value) in a separate message when ready. The decision notes after 01 and 06 remain relevant. The separate recovery note is truncated in the original. If work is interrupted, use the last recorded acceptance evidence in [BUILD_STATUS.md](BUILD_STATUS.md) and stay on the authorized stage.
 
 ## 3. Run or verify the local application
 
@@ -41,6 +41,8 @@ For an existing working checkout, check `npm.cmd run worker -- status` and [loca
 ```powershell
 npm.cmd ci --ignore-scripts
 npm.cmd run db:start
+python -m venv .local/documents
+.local/documents/Scripts/python.exe -m pip install --only-binary=:all: -r worker/requirements.txt
 npm.cmd run worker -- tick
 npm.cmd run worker -- status
 npm.cmd run build
@@ -69,6 +71,7 @@ npm.cmd run test:web
 - The design reference video is summarized in [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md). The original video is outside Git. Keep it separately if you want to review the motion examples again.
 - [Today and the Stage 05 evaluation](docs/matching.md) cover scoring, private team feedback and known relevance errors. Developer labels are provisional. No contractor outreach occurred.
 - [Stage 06 bids and alerts](docs/bids.md) includes the captured fictional digest, screens and worker commands. Actual feedback from five local contractors remains outstanding. No outreach is authorized.
+- [Stage 08 bid preparation](docs/preparation.md) requires Python 3.13 x64 for PDF uploads, exports and the full tests. The guide covers optional offline English and French OCR. No live language model has been connected.
 - [Stage 07 jobs](docs/jobs.md) uses a trusted operator to grant moderation and partner permissions. Keep port 3000 free for test:jobs. No partner agreements are active and hourly work remains disabled. See the [source review](docs/local-sources.md) before negotiating access.
 - No hosted credentials are required for the existing stages. Stage 04 uses local Supabase Auth and Mailpit alongside PostgreSQL. Keep the Auth schema, private files and credentials inside the protected local cluster and directory.
 - The [master](docs/BidScout_Master_Prompt.md) has SHA-256 `F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5`. The [original prompts](docs/BidScout_12_Build_Prompts.txt) have SHA-256 `7B0ADC44B2A2F613638A5BAEDE563EE3A1D182BD0B1DA25ACA9CB962816560C7`. The Markdown edition adds headings and copyable blocks.

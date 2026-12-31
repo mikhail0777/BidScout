@@ -119,6 +119,11 @@ export async function Bids({ user, org, q }: Props & { q: Record<string, string>
             {bid.buyer} · {bid.ref}
           </p>
           <When bid={bid} />
+          {manage && (
+            <a href={'/app/prepare?org=' + org + '&id=' + bid.notice}>
+              Checklist &amp; draft <ArrowUpRight />
+            </a>
+          )}
           {bid.submitted && (
             <p>
               Manually reported submission · {day(bid.submitted)} {bid.reference}

@@ -13,7 +13,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint app lib tests/discover.spec.ts tests/accounts.spec.ts tests/matching.test.ts tests/relevance.ts worker/auth.ts worker/alerts.ts worker/jobs.ts tests/alerts.integration.ts tests/jobs.spec.ts tests/jobs.test.ts playwright.jobs.config.ts",
+    "lint": "eslint app lib tests/prepare.spec.ts tests/preparation.test.ts tests/discover.spec.ts tests/accounts.spec.ts tests/matching.test.ts tests/relevance.ts worker/auth.ts worker/alerts.ts worker/jobs.ts tests/alerts.integration.ts tests/jobs.spec.ts tests/jobs.test.ts playwright.jobs.config.ts",
     "test:web": "playwright test",
     "test:search": "node --test tests/search.integration.ts",
     "db:start": "node worker/local.ts start",

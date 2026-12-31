@@ -2,13 +2,13 @@
 
 BidScout helps Canadian contractors find public tenders, check deadlines and open the official notice. The local application currently searches CanadaBuys in English and French. The broader product plan covers contractor matching, bid tracking, private work and proposal preparation.
 
-**7 of 12 stages passed** as of December 30, 2026. Stage 08 awaits its numbered instruction. The application runs locally and has no public deployment.
+**8 of 12 stages passed** as of December 30, 2026. Stage 09 awaits its numbered instruction. The application runs locally and has no public deployment.
 
 [Resume with another Codex account](HANDOVER.md) · [Master specification](docs/BidScout_Master_Prompt.md) · [12 build prompts](docs/BidScout_12_Build_Prompts.md) · [Detailed build status](BUILD_STATUS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 
 ## What contractors can use today
 
-Search by trade, place, radius, keywords, exclusions, dates, source and value. Share the filtered URL, compare tenders side by side on desktop or open a full notice on mobile. Each detail page shows available source text, deadlines, documents, observed changes and a route to CanadaBuys. Signed-in teams can save bids, assign tasks and review upcoming dates on Today. Personal saved searches and opt-in alerts use the local Mailpit inbox. Official submissions happen outside BidScout. Browse [private jobs](http://127.0.0.1:3000/jobs) separately, submit an original job for moderation and manage private replies in Inbox.
+Search by trade, place, radius, keywords, exclusions, dates, source and value. Share the filtered URL, compare tenders side by side on desktop or open a full notice on mobile. Each detail page shows available source text, deadlines, documents, observed changes and a route to CanadaBuys. Signed-in teams can save bids, assign tasks and review upcoming dates on Today. Personal saved searches and opt-in alerts use the local Mailpit inbox. Owners and managers can open [Checklist & draft](docs/preparation.md) from any saved bid to review tender evidence, estimate costs and export a proposal. Official submissions happen outside BidScout. Browse [private jobs](http://127.0.0.1:3000/jobs) separately, submit an original job for moderation and manage private replies in Inbox.
 
 ![Desktop search results and selected tender in BidScout](docs/screenshots/discover-1440.png)
 
@@ -33,8 +33,8 @@ The [local source review](docs/local-sources.md) maps eight buyers and entry poi
 | 05 Matching and relevance evaluation | PASS | [Today, fit scores, coverage and provisional evaluation](docs/matching.md) |
 | 06 Saved bids and alerts | PASS | [Bid board, saved searches, reminders and captured mail](docs/bids.md) |
 | 07 Additional supply and private jobs | PASS | [Buyer registry and permissions](docs/local-sources.md), [partner imports, moderated work and inbox](docs/jobs.md) |
-| 08 Bid analysis and proposal tools | Next | Cited requirements, estimates, editable drafts and exports |
-| 09 Public website and discovery | Pending | Homepage, coverage, pricing information and public information pages |
+| 08 Bid analysis and proposal tools | PASS | [Cited requirements, estimates, editable drafts and exports](docs/preparation.md) |
+| 09 Public website and discovery | Next | Homepage, coverage, pricing information and public information pages |
 | 10 Subscriptions and entitlements | Pending | Test-mode billing, seats and usage limits |
 | 11 Administration and operations | Pending | Restricted administration, moderation, monitoring and recovery |
 | 12 Release verification and handover | Pending | End-to-end acceptance, restore verification and deployment documentation |
@@ -50,6 +50,8 @@ The verified setup uses Windows x64, Node.js 26 and Chrome. From the repository 
 ```powershell
 npm.cmd ci --ignore-scripts
 npm.cmd run db:start
+python -m venv .local/documents
+.local/documents/Scripts/python.exe -m pip install --only-binary=:all: -r worker/requirements.txt
 npm.cmd run worker -- tick
 npm.cmd run build
 npm.cmd run start

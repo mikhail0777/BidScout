@@ -45,6 +45,20 @@ export async function GET(request: Request) {
         ...data,
         bids: (await db.query('select * from team.bids where org=$1', [org])).rows,
         tasks: (await db.query('select * from team.tasks where org=$1', [org])).rows,
+        preparation: data.edit
+          ? {
+              documents: (
+                await db.query(
+                  'select notice,version,revision,label,amendment,digest,pages,created from team.documents where org=$1',
+                  [org],
+                )
+              ).rows,
+              requirements: (await db.query('select * from team.requirements where org=$1', [org]))
+                .rows,
+              estimates: (await db.query('select * from team.estimates where org=$1', [org])).rows,
+              proposals: (await db.query('select * from team.proposals where org=$1', [org])).rows,
+            }
+          : undefined,
         activity: (await db.query('select * from team.activities where org=$1', [org])).rows,
         searches: (
           await db.query('select filters,created from team.searches where org=$1 and person=$2', [
