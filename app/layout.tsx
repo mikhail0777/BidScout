@@ -4,6 +4,7 @@ import './styles.css'
 import './responsive.css'
 import './accounts.css'
 import './bids.css'
+import './jobs.css'
 export const metadata = {
   referrer: 'same-origin' as const,
   title: 'BidScout · Discover opportunities',

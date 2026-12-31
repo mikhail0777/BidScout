@@ -332,7 +332,13 @@ export function Discovery({ f, results, health }: { f: Filters; results: Results
       <main id="main">
         <div className="hero">
           <div className="wrap heroInner">
-            <h1>Discover opportunities</h1>
+            <div className="job-entry">
+              <h1>Discover opportunities</h1>
+              <div>
+                <Link href="/jobs">Private jobs</Link>
+                <Link href="/post">Post a job</Link>
+              </div>
+            </div>
             <form
               className="search"
               aria-label="Search opportunities"

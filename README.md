@@ -2,13 +2,13 @@
 
 BidScout helps Canadian contractors find public tenders, check deadlines and open the official notice. The local application currently searches CanadaBuys in English and French. The broader product plan covers contractor matching, bid tracking, private work and proposal preparation.
 
-**6 of 12 stages passed** as of December 30, 2026. Stage 07 awaits its numbered instruction. The application runs locally and has no public deployment.
+**7 of 12 stages passed** as of December 30, 2026. Stage 08 awaits its numbered instruction. The application runs locally and has no public deployment.
 
 [Resume with another Codex account](HANDOVER.md) · [Master specification](docs/BidScout_Master_Prompt.md) · [12 build prompts](docs/BidScout_12_Build_Prompts.md) · [Detailed build status](BUILD_STATUS.md) · [Design system](docs/DESIGN_SYSTEM.md)
 
 ## What contractors can use today
 
-Search by trade, place, radius, keywords, exclusions, dates, source and value. Share the filtered URL, compare tenders side by side on desktop or open a full notice on mobile. Each detail page shows available source text, deadlines, documents, observed changes and a route to CanadaBuys. Signed-in teams can save bids, assign tasks and review upcoming dates on Today. Personal saved searches and opt-in alerts use the local Mailpit inbox. Official submissions happen outside BidScout.
+Search by trade, place, radius, keywords, exclusions, dates, source and value. Share the filtered URL, compare tenders side by side on desktop or open a full notice on mobile. Each detail page shows available source text, deadlines, documents, observed changes and a route to CanadaBuys. Signed-in teams can save bids, assign tasks and review upcoming dates on Today. Personal saved searches and opt-in alerts use the local Mailpit inbox. Official submissions happen outside BidScout. Browse [private jobs](http://127.0.0.1:3000/jobs) separately, submit an original job for moderation and manage private replies in Inbox.
 
 ![Desktop search results and selected tender in BidScout](docs/screenshots/discover-1440.png)
 
@@ -20,6 +20,8 @@ The [December 30 supply audit](docs/supply-audit.md) found **zero confirmed open
 
 The [pipeline report](docs/pipeline.md) records 966 input rows, 965 distinct notices and 902 active notices across **all categories** at the recorded check. Only 32 active notices had approximate work sites. Another 752 supplied broad regions. Five mapped sites fell within 75 km of Ottawa across all trades. No structured budgets were available. Counts change with refreshes and deadlines. See [source permissions and field mapping](docs/sources.md) and the [audit method](docs/method.md).
 
+The [local source review](docs/local-sources.md) maps eight buyers and entry points to their publication systems. Additional open inventory was zero at the Stage 07 check. Direct submissions and permission-based partner CSV imports are enabled locally. No licensed commercial syndication feed has been connected.
+
 ## Progress against the master
 
 | Stage | Status | Delivered or planned work |
@@ -30,8 +32,8 @@ The [pipeline report](docs/pipeline.md) records 966 input rows, 965 distinct not
 | 04 Accounts and contractor profiles | PASS | Sign-in, organizations, roles, onboarding and editable profiles |
 | 05 Matching and relevance evaluation | PASS | [Today, fit scores, coverage and provisional evaluation](docs/matching.md) |
 | 06 Saved bids and alerts | PASS | [Bid board, saved searches, reminders and captured mail](docs/bids.md) |
-| 07 Additional supply and private jobs | Next | Authorized local sources, private postings, responses and messaging |
-| 08 Bid analysis and proposal tools | Pending | Cited requirements, estimates, editable drafts and exports |
+| 07 Additional supply and private jobs | PASS | [Buyer registry and permissions](docs/local-sources.md), [partner imports, moderated work and inbox](docs/jobs.md) |
+| 08 Bid analysis and proposal tools | Next | Cited requirements, estimates, editable drafts and exports |
 | 09 Public website and discovery | Pending | Homepage, coverage, pricing information and public information pages |
 | 10 Subscriptions and entitlements | Pending | Test-mode billing, seats and usage limits |
 | 11 Administration and operations | Pending | Restricted administration, moderation, monitoring and recovery |
@@ -57,6 +59,6 @@ Open [Discover](http://127.0.0.1:3000/discover) or try [Ottawa security opportun
 
 ## Verification
 
-The [stage evidence](BUILD_STATUS.md) records 42 passing results across the adapter and matching (16), database pipeline (10), synthetic search and invalidation cases (7), alert checks (2) and browser scenarios (7). Type checking, lint and the production build passed. The local warm search benchmark measured 88.4 ms at p95 over 20 queries against 10,000 synthetic records. Browser checks used Chrome at resized viewports. Physical phones and a hosted production environment remain unverified.
+The [stage evidence](BUILD_STATUS.md) records 46 passing results across the adapter, matching and job validation (19), database pipeline (10), synthetic search and invalidation cases (7), alert checks (2) and browser scenarios (8). Type checking, lint and the production build passed. The local warm search benchmark measured 53.2 ms at p95 over 20 queries against 10,000 synthetic records. Browser checks used Chrome at resized viewports. Physical phones and a hosted production environment remain unverified.
 
 Local credentials, database files, downloaded feeds, dependencies and build artifacts stay outside Git. No live billing, real email delivery or tender submission is enabled.

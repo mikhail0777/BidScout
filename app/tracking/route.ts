@@ -11,6 +11,9 @@ export async function GET(req: Request) {
   if (!u) return deny()
   const q = new URL(req.url).searchParams
   if (q.has('format')) return download(u, q.get('org') || '', q.get('format') || '').catch(deny)
+  return tracked(u).catch(deny)
+}
+async function tracked(u: NonNullable<Awaited<ReturnType<typeof session>>>) {
   const { current } = await workspace(u)
   const ids = current
     ? await transaction(u, async (db) =>

@@ -34,6 +34,7 @@ export async function migrate(db: Client) {
       '004_accounts.sql',
       '005_matching.sql',
       '006_bids.sql',
+      '007_jobs.sql',
     ]
     for (const [index, file] of files.entries()) {
       const sql = (await readFile('migrations/' + file, 'utf8')).replaceAll('\r\n', '\n')

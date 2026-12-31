@@ -1,16 +1,16 @@
 # BidScout build status
 
-## Current state | Stage 06 PASS | 2026-12-30
+## Current state | Stage 07 PASS | 2026-12-30
 
 Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
 
-The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. [Saved bids and opt-in local alerts](docs/bids.md) are complete. The five-contractor review is outstanding. Wait for a numbered instruction before Stage 07.
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. [Saved bids and opt-in local alerts](docs/bids.md) are complete. [The local source review](docs/local-sources.md) and [private jobs and partner imports](docs/jobs.md) are complete. The five-contractor review is outstanding. Wait for a numbered instruction before Stage 08.
 
 The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
 
 ## Account handover | 2026-12-30
 
-- The setup message was already applied. The owner’s decision after 01 recommends early 07A research for sparse supply. The audit found no confirmed pilot work within 75 km of Ottawa. Stages 02 and 03 were subsequently requested and passed. 07A remains open and can be requested separately. Do not begin 07B or 07C with a research-only request.
+- The setup message was already applied. The owner’s decision after 01 recommends early 07A research for sparse supply. The audit found no confirmed pilot work within 75 km of Ottawa. Stages 02 and 03 were subsequently requested and passed. The full Stage 07 instruction subsequently authorized A, B and C.
 - After 06, record actual feedback from five contractors separately from AI evaluations. No outreach is authorized by this handover.
 - At 20:50 UTC, `npm.cmd run worker -- status` showed 897 active notices and a fresh source last checked at 18:21 UTC. The earlier 902 count was time-specific. Local `GET /discover` returned HTTP 200. No fresh import or product stage was run for this handover.
 - Reference checks use SHA-256 for the original prompt file and master, plus verbatim comparison of the setup, all numbered blocks and both decision notes. The [handover](HANDOVER.md) records the hashes, startup commands, access requirements and next step.
@@ -35,12 +35,24 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [x] 04 Accounts and contractor profiles
 - [x] 05 Matching and relevance evaluation
 - [x] 06 Saved bids and alerts
-- [ ] 07 Additional supply and private jobs
+- [x] 07 Additional supply and private jobs
 - [ ] 08 Bid analysis and proposal tools
 - [ ] 09 Public website and discovery
 - [ ] 10 Subscriptions and entitlements
 - [ ] 11 Administration and operations
 - [ ] 12 Release verification and handover
+
+## Stage 07 evidence | PASS | 2026-12-30
+
+**Supply.** Reviewed the buyer and platform routes in [the source register](docs/local-sources.md). No additional active feed with verified commercial reuse rights was identified. Used the authorized fallback of a permission-gated CSV template, all-or-nothing validation into previews and separate moderator approval. The measured change at 03:57 UTC on December 31 was 900 federal notices before and after, zero new partner or direct records, zero active permissions. External links do not enter counts. The existing federal publication from 00:07 UTC was preserved. No new live import is claimed.
+
+**Implementation.** Migration 007 and worker/{db,jobs}.ts, lib/{job-input,jobs,accounts}.ts, marketplace components, CSS and routes under app, navigation, Today matches, account deletion and session handling. Added the isolated Playwright configuration and job tests, pinned the installed Sharp dependency, and updated package scripts, TypeScript config, guides, screenshots and handover. Existing migrations were unchanged. The stopped database was backed up with restricted permissions under .audit/cold-07. Applied and replayed migration 007 using db:start and db:migrate.
+
+**Checks.** Windows x64, project Node 26.13, PostgreSQL 17.12 and Chrome. Ran typecheck, lint, build, test, test:db, test:search, test:alerts, test:jobs, test:web and jobs -- coverage. Fixed a reserved SQL identifier, the download link, browser context creation for axe, a test teardown connection race and exposure of edited draft titles in existing threads. Reran affected checks. The 46 results comprise 19 unit, 10 pipeline, 7 search, 2 alerts, 1 marketplace browser lifecycle and 7 account/discovery browser scenarios. Warm search p95 was 53.2 ms over 20 runs on 10,000 synthetic records. Reviewed desktop and phone captures with layout and axe checks on the form at 360, 390, 768 and 1440 px.
+
+**Acceptance.** Four temporary verified accounts used local Auth and Mailpit. Browser and direct requests exercised an isolated job database, private draft photos, stripped EXIF, address rejection, review, search, two respondents, edited interest, shortlisting, blocking, reports, suspension, reinstatement, re-review, closure and expiry. Cross-thread access failed through both HTTP and restricted SQL. A simulated partner agreement enabled a CSV preview and a separate approval. Duplicate screening and permission expiry were verified. No test listing was published to the persistent catalogue. See [manual checks and pictures](docs/jobs.md).
+
+**Remaining dependencies.** The account owner must designate a moderator and secure partner or platform rights. The hourly allowlist is empty pending jurisdiction review. Photos require human review for visible details. Automated contact screening is heuristic. Exact town and trade discovery is separate from tender scoring and digests. No dedicated malware scanner, hosted verification, real contractor feedback or outreach. Stage 08 has not started.
 
 ## Stage 06 evidence | PASS | 2026-12-30
 

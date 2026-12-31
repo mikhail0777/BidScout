@@ -1,5 +1,7 @@
 import { Bids, Alerts, Upcoming } from './bids'
 import { Bell, BriefcaseBusiness } from 'lucide-react'
+import { market, type Job } from '../lib/jobs'
+import { stamp } from '../lib/bids'
 import { Today } from './today'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -367,6 +369,42 @@ function Deletion({ data }: { data: Data | null }) {
     </details>
   )
 }
+async function NearbyJobs({ trade, area }: { trade: string; area: string }) {
+  if (!trade || !area) return null
+  const jobs = await market(
+    null,
+    async (db) =>
+      (
+        await db.query<Job>(
+          `select id,body,deadline from jobs.public_posts where body->>'trade'=$1 and lower(body->>'area')=lower($2) order by deadline,id limit 3`,
+          [trade, area],
+        )
+      ).rows,
+  )
+  const browse = (
+    <Link href={'/jobs?' + new URLSearchParams({ trade, area })}>
+      View private jobs for your trade and town
+    </Link>
+  )
+  if (!jobs.length) return browse
+  return (
+    <section className="bm-panel">
+      <h2>
+        <BriefcaseBusiness />
+        Private jobs in {area}
+      </h2>
+      {jobs.map((j) => (
+        <div key={j.id} className="bm-line">
+          <Link href={'/jobs?id=' + j.id}>{j.body.title}</Link>
+          <small>
+            {trade} · {j.body.province} · Respond by {stamp(j.deadline)}
+          </small>
+        </div>
+      ))}
+      {browse}
+    </section>
+  )
+}
 export async function Profile({ view, q }: { view: string; q: Record<string, string> }) {
   const user = await session()
   if (!user) redirect('/login')
@@ -423,10 +461,16 @@ export async function Profile({ view, q }: { view: string; q: Record<string, str
               </>
             )}
           </nav>
+          <Link className="jb-back" href="/jobs">
+            <BriefcaseBusiness /> Private jobs
+          </Link>
         </aside>
         <div className="ac-stack">
           <Notice code={q.notice} />
           {view === 'today' && d && <Upcoming user={user} org={d.org} />}
+          {view === 'today' && d && d.profile.mode !== 'Post work' && (
+            <NearbyJobs trade={d.profile.trade} area={d.profile.place} />
+          )}
           {view === 'bids' && d ? (
             <Bids user={user} org={d.org} q={q} />
           ) : view === 'alerts' && d ? (

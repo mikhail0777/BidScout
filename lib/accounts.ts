@@ -8,7 +8,7 @@ export function destination(value: string | undefined) {
   if (
     !value ||
     value.length > 3000 ||
-    !/^\/(discover|opportunities\/[\da-f-]{36}|join)(\?|$)/i.test(value)
+    !/^\/(discover|jobs|post|my-posts|inbox|opportunities\/[\da-f-]{36}|join)(\?|$)/i.test(value)
   )
     return ''
   return value

@@ -155,6 +155,7 @@ export async function POST(req: Request) {
         return { org: joined.org, path: team }
       }
       if (action === 'erase') {
+        await db.query('select jobs.erase()')
         await db.query('select team.erase()')
         return { path: '/discover' }
       }
