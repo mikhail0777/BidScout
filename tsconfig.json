@@ -35,6 +35,7 @@
     "worker/**/*.ts",
     "tests/**/*.ts",
     "app/**/*.tsx",
+    "app/**/*.ts",
     "lib/**/*.ts",
     "next-env.d.ts",
     ".next/types/**/*.ts",

@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
+import { usePathname, useSearchParams } from 'next/navigation'
 import {
   Compass,
   Database,
@@ -93,6 +94,14 @@ export function Source() {
   )
 }
 export function Header({ health }: { health: Health }) {
+  const path = usePathname()
+  const params = useSearchParams().toString()
+  const [signed, setSigned] = useState(false)
+  useEffect(() => {
+    fetch('/session', { cache: 'no-store' })
+      .then((res) => setSigned(res.ok))
+      .catch(() => setSigned(false))
+  }, [])
   const dialog = useRef<HTMLDialogElement>(null)
   const [help, setHelp] = useState(false)
   const [offline, setOffline] = useState(false)
@@ -138,6 +147,16 @@ export function Header({ health }: { health: Health }) {
             <CircleHelp />
             <span>Search tips</span>
           </button>
+          <a
+            className="account-link"
+            href={
+              signed
+                ? '/app/settings'
+                : '/login?next=' + encodeURIComponent(path + (params ? '?' + params : ''))
+            }
+          >
+            {signed ? 'Account' : 'Sign in'}
+          </a>
         </div>
       </header>
       {(health.freshness !== 'fresh' || offline) && (

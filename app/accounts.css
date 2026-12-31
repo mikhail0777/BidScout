@@ -1,0 +1,351 @@
+.account-link,
+.accounts :is(a:not(.brand), button, summary) {
+  color: var(--color-brand);
+}
+.account-link {
+  white-space: nowrap;
+}
+.accounts main {
+  max-width: 1080px;
+  padding: 48px 24px 96px;
+  margin: auto;
+}
+.accounts .ac-discover {
+  margin-left: auto;
+}
+.accounts :is(h2, .ac-step, .ac-note, .ac-row) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.accounts .ac-row {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.accounts .ac-step {
+  font-size: 14px;
+  color: var(--color-brand);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.accounts .ac-note {
+  padding: 16px;
+  background: var(--color-mint);
+  border-radius: 10px;
+  color: #064b3d;
+}
+.accounts .ac-error {
+  background: #fff1ec;
+  color: #912820;
+}
+.accounts svg {
+  flex-shrink: 0;
+}
+.accounts .ac-layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 48px;
+}
+.accounts .ac-stack,
+.accounts .ac-form,
+.accounts .ac-auth form,
+.accounts .ac-options[open] {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.accounts .ac-stack {
+  align-content: start;
+  gap: 16px;
+}
+.accounts .ac-identity {
+  display: grid;
+  overflow-wrap: anywhere;
+  padding: 16px 12px;
+  gap: 4px;
+  min-width: 0;
+}
+.accounts aside {
+  min-width: 0;
+}
+.accounts nav {
+  display: grid;
+  margin-top: 16px;
+  gap: 4px;
+}
+.accounts nav a {
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.accounts nav a[aria-current],
+.accounts nav a:hover {
+  background: var(--color-mint);
+}
+.accounts .ac-card {
+  background: white;
+  padding: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.accounts .ac-auth {
+  max-width: 460px;
+  margin: 4vh auto 0;
+  padding: 40px;
+  box-shadow: 0 8px 32px #18362b09;
+}
+.accounts .ac-auth form {
+  margin: 24px 0 8px;
+  gap: 16px;
+}
+.accounts .ac-auth > a {
+  display: flex;
+  justify-content: center;
+}
+.accounts .ac-badge {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--color-mint);
+  color: var(--color-brand);
+  margin-bottom: 16px;
+}
+.accounts .ac-badge svg {
+  width: 25px;
+  height: 25px;
+}
+.accounts h1 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+.accounts h2 {
+  font-size: 23px;
+}
+.accounts small,
+.accounts p {
+  color: var(--muted);
+}
+.accounts small {
+  display: block;
+  font-weight: 400;
+  font-size: 14px;
+}
+.accounts p {
+  margin: 10px 0 24px;
+}
+.accounts label,
+.accounts legend {
+  font-weight: 600;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.accounts :is(input:not([type='radio'], [type='checkbox']), select) {
+  border: 1px solid #829990;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: white;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.accounts input[type='file']::file-selector-button {
+  margin-right: 12px;
+  color: var(--color-brand);
+  font-weight: 600;
+}
+.accounts :is(input[type='radio'], input[type='checkbox']) {
+  accent-color: var(--color-brand);
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+}
+.accounts .ac-mode {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.accounts .ac-mode legend {
+  margin-bottom: 8px;
+}
+.accounts .ac-mode label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: auto;
+  padding: 10px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.accounts .ac-mode label:has(:checked) {
+  background: var(--color-mint);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+.ac-form:has(input[value='Post work']:checked) .ac-area {
+  display: none;
+}
+.accounts .ac-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.accounts .ac-area .ac-grid {
+  margin-top: 16px;
+}
+.accounts .ac-row:has(input[type='checkbox']) {
+  justify-content: start;
+  min-height: 44px;
+}
+.accounts .ac-item {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.accounts .ac-item select {
+  width: auto;
+  margin-left: auto;
+}
+.accounts .ac-item strong {
+  min-width: 0;
+}
+.accounts :is(button, a).primary {
+  color: white;
+}
+.accounts .ac-form button {
+  justify-self: start;
+}
+.accounts details button[name='action']:is([value='erase'], [value='close']) {
+  color: #9a3022;
+}
+.accounts a:not(.brand, .primary):hover,
+.accounts button:not(.primary):hover,
+.account-link:hover {
+  text-decoration: underline;
+}
+.accounts summary:before {
+  content: '+';
+  font-size: 22px;
+}
+.accounts details[open] > summary:before {
+  content: '−';
+}
+@media (max-width: 980px) {
+  .bar .sync {
+    font-size: 0;
+    gap: 4px;
+  }
+  .bar .sync:after {
+    content: 'Sources';
+    font-size: 14px;
+  }
+}
+@media (max-width: 759px) {
+  .accounts main {
+    padding: 20px 16px 64px;
+  }
+  .accounts .ac-layout {
+    display: block;
+  }
+  .accounts .ac-card {
+    padding: 20px;
+  }
+  .accounts .ac-auth {
+    margin: 16px auto;
+  }
+  .accounts .ac-identity {
+    padding: 4px 0 16px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .accounts .ac-identity strong,
+  .accounts .ac-identity .ac-badge {
+    display: none;
+  }
+  .accounts nav {
+    display: flex;
+    margin: 0 0 16px;
+  }
+  .accounts .ac-grid {
+    grid-template-columns: 1fr;
+  }
+  .accounts .ac-mode label {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .accounts .ac-form .primary {
+    width: 100%;
+  }
+  .accounts .bar {
+    gap: 12px;
+  }
+  .accounts .bar svg:not(.brand svg) {
+    display: none;
+  }
+  .accounts .ac-item strong {
+    width: 100%;
+  }
+  .accounts .ac-item select {
+    margin-left: 0;
+  }
+}
+@media (max-width: 385px) {
+  .bar .sync {
+    padding-inline: 2px;
+  }
+  .bar .sync i {
+    margin-right: 0;
+  }
+  .bar .help {
+    width: 44px;
+  }
+  .account-link {
+    font-size: 15px;
+  }
+}
+.accounts .ac-mode {
+  padding: 0;
+  border: none;
+}
+.accounts summary {
+  justify-content: flex-start;
+}
+.accounts .ac-identity small {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 759px) {
+  .accounts .ac-identity small:first-of-type {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;
+  }
+  .accounts .ac-mode label {
+    flex: 1;
+    font-size: 14px;
+    gap: 5px;
+    padding: 6px 4px;
+    white-space: nowrap;
+  }
+  .accounts .ac-mode {
+    gap: 4px;
+  }
+  .accounts .ac-mode input {
+    width: 16px;
+    height: 16px;
+  }
+  .accounts .ac-card h1 {
+    font-size: 26px;
+  }
+}

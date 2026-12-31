@@ -27,7 +27,7 @@ export async function migrate(db: Client) {
     await db.query(
       'create extension if not exists postgis; create schema if not exists bid; create table if not exists bid.migrations(version integer primary key, checksum text not null)',
     )
-    const files = ['001_notices.sql', '002_provenance.sql','003_discovery.sql']
+    const files = ['001_notices.sql', '002_provenance.sql','003_discovery.sql','004_accounts.sql']
     for (const [index, file] of files.entries()) {
       const sql = (await readFile('migrations/' + file, 'utf8')).replaceAll('\r\n', '\n')
       const { rows } = await db.query('select checksum from bid.migrations where version=$1', [

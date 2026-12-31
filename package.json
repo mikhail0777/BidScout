@@ -6,10 +6,12 @@
     "node": ">=24.14"
   },
   "scripts": {
+    "auth": "node worker/auth.ts",
+    "test:accounts": "playwright test tests/accounts.spec.ts",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint app lib tests/discover.spec.ts",
+    "lint": "eslint app lib tests/discover.spec.ts tests/accounts.spec.ts worker/auth.ts",
     "test:web": "playwright test",
     "test:search": "node --test tests/search.integration.ts",
     "db:start": "node worker/local.ts start",

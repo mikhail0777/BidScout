@@ -1,10 +1,10 @@
 # BidScout build status
 
-## Current state | Stage 03 PASS | 2026-12-30
+## Current state | Stage 04 PASS | 2026-12-30
 
 Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
 
-The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. Wait for Prompt 04. No account or marketing features have been started.
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. Wait for numbered Prompt 05. No personalized scoring or marketing work has started.
 
 The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
 
@@ -32,7 +32,7 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [x] 01 Federal data and supply audit
 - [x] 02 Data pipeline and source health
 - [x] 03 Search and opportunity details
-- [ ] 04 Accounts and contractor profiles
+- [x] 04 Accounts and contractor profiles
 - [ ] 05 Matching and relevance evaluation
 - [ ] 06 Saved bids and alerts
 - [ ] 07 Additional supply and private jobs
@@ -41,6 +41,20 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [ ] 10 Subscriptions and entitlements
 - [ ] 11 Administration and operations
 - [ ] 12 Release verification and handover
+
+## Stage 04 evidence | PASS | 2026-12-30
+
+**Scope.** Local Supabase Auth v2.201.0 with Mailpit 1.35.1, verified signup, login, reset, sign-out and one-hour sessions. Search and notice URLs survive authentication. Organization switcher, invitations, roles, editable profiles, town-based preview, private qualification notes, JSON export, closure and account deletion. See the [operator guide and manual checks](docs/accounts.md), [desktop](docs/screenshots/account-onboarding.png) and [phone](docs/screenshots/account-preview.png).
+
+**Changes.** Migration 004 and worker/{db,local,auth}.ts, worker/install-auth.ps1, lib/accounts.ts, app/{[flow],app/[section],account,session}, workspace, layout, shared header and account CSS, Next, TypeScript and Playwright config, package scripts, tests/accounts.spec.ts, screenshots, README, handover and status. Existing migrations unchanged. Made a cold copy under .audit with restricted permissions before migration. No reimport during the stage. The previous computer's history is absent. The fresh local publication at 2026-12-31 00:07:52 UTC had 970 input rows, 969 inserted and 900 active at the status check. The separate earlier audit mismatch for cb-89-5144298 remains outside this stage.
+
+**Verification.** Windows x64, project-local Node 26.13.0 and npm 11.20.0. Ran npm.cmd run db:stop, db:start, db:migrate and auth. Checked loopback Auth health and captured local mail. Applied and replayed migration 004. The Windows Auth build required replacing the Unix-only socket option with Go's default listener. Corrected origin handling on form POSTs, Next.js navigation lint and ambiguous browser locators. Reran after fixes.
+
+- npm.cmd run typecheck, npm.cmd run lint and npm.cmd run build passed. npm.cmd test passed 10 adapter checks. npm.cmd run test:db passed 10 pipeline results. npm.cmd run test:search passed 6 results. Last 10,000-row synthetic benchmark p95 was 196.6 ms with concurrent build activity.
+- npm.cmd run test:accounts exercised the development build. npm.cmd run test:web passed 7 Chrome scenarios against the production build, including the expanded account journey. Reviewed onboarding at 360, 390, 768 and 1440 px and ran Axe A/AA checks at those widths. Separate Chrome contexts used synthetic people, actual local Auth, Mailpit and PostgreSQL. No external mail. Ottawa commercial cleaning at 50 km completed with three essential values and zero confirmed local notices. Saved steps survived reload and sign-in. Verified posting-only mode, signup return to search, reset replay rejection and sign-in return to a notice.
+- Tested private reads and writes via UI, HTTP and restricted PostgreSQL queries for two separate organizations. Covered business profiles, qualifications, invitations, notes, expired invitation via controlled database timestamp, acceptance, role downgrade, revocation, last-owner denial, explicit closure and account removal. Cleaned up synthetic identities and organizations. No claim of hosted verification.
+
+**Limits.** Local Windows services only. Keep Mailpit private. The installer packages the manual steps used here and has not been run on a second clean computer. Save progress at explicit form submission. Private notes are UTF-8 text up to 64 KiB. Hosted storage, production cookies, external delivery and physical-device verification remain open. Posting and alert choices only record preferences. Stage 05 requires a separate instruction.
 
 ## Stage 03 evidence | PASS
 
