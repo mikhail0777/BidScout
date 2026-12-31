@@ -1,3 +1,4 @@
+import { Save } from './bid-controls'
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -137,6 +138,7 @@ function Card({ item, org }: { item: Match; org: string }) {
         <a href={permalink(n.id)}>
           Review notice <ArrowUpRight />
         </a>
+        <Save id={n.id} />
         <Decision org={org} item={item} />
       </div>
     </article>

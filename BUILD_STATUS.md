@@ -1,10 +1,10 @@
 # BidScout build status
 
-## Current state | Stage 05 PASS | 2026-12-30
+## Current state | Stage 06 PASS | 2026-12-30
 
 Master intake complete. Read the entire [permanent product specification](docs/BidScout_Master_Prompt.md), especially sections 04, 08 and 11. The supplied Downloads/BidScout_Master.md was copied byte for byte. Both SHA-256 values were F0E94519F6D6D151D5A08F93E7E5A07A417EF0829D276F6380FE0C46C84128B5. Preserve the original unchanged.
 
-The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. Wait for numbered Prompt 06. Saved bids and alerts have not started.
+The [supply audit](docs/supply-audit.md), [local pipeline](docs/pipeline.md) and [public discovery interface](docs/discovery.md) are complete. [Local accounts and contractor profiles](docs/accounts.md) are complete. [Today and the matching evaluation](docs/matching.md) are complete. [Saved bids and opt-in local alerts](docs/bids.md) are complete. The five-contractor review is outstanding. Wait for a numbered instruction before Stage 07.
 
 The [project summary](README.md) covers the first three stages, committed together in `b31aace`. Use the [account handover](HANDOVER.md) and the [owner’s 12 build prompts](docs/BidScout_12_Build_Prompts.md). They supersede the draft prompt pack in `58d9ebe`. The [original attachment](docs/BidScout_12_Build_Prompts.txt) ends mid-sentence in the optional recovery note. All 12 stage blocks are complete.
 
@@ -34,13 +34,25 @@ The [project summary](README.md) covers the first three stages, committed togeth
 - [x] 03 Search and opportunity details
 - [x] 04 Accounts and contractor profiles
 - [x] 05 Matching and relevance evaluation
-- [ ] 06 Saved bids and alerts
+- [x] 06 Saved bids and alerts
 - [ ] 07 Additional supply and private jobs
 - [ ] 08 Bid analysis and proposal tools
 - [ ] 09 Public website and discovery
 - [ ] 10 Subscriptions and entitlements
 - [ ] 11 Administration and operations
 - [ ] 12 Release verification and handover
+
+## Stage 06 evidence | PASS | 2026-12-30
+
+**Scope.** Saved searches, team bids, list and board with drag and accessible move controls, tasks, assignments, activity, Today deadlines, calendar and protected CSV. Submitted requires explicit confirmation and a date. Buyer status stays separate. Personal alerts include consent history, instant delivery, daily and Monday digests, preview, quiet hours, reminders, retries, pause and unsubscribe.
+
+**Changes.** Added migration 006, worker/alerts.ts, lib/{bids,tracking}.ts, app/{bids,bid-controls}.tsx, bids.css, tracking and unsubscribe routes, tests/alerts.integration.ts and [the Stage 06 guide and screenshots](docs/bids.md). Updated app shell, discovery, detail, Today, workspace, account export, shared search, local role setup and migration list, CLI, package scripts, browser test, README and handover. Took a restricted cold copy before migration. Existing migration files and the local source catalogue were preserved.
+
+**Verification.** Windows x64, Node 26.13 and Chrome. Ran db:start, db:migrate, worker -- alerts, typecheck, lint, build, test, test:db, test:search, test:alerts and test:web. Fixed ambiguous selectors on streamed pages, corrected the unsubscribe header target, added Mailpit receipt lookup and reran after fixes. All 42 tests passed across unit (16), pipeline (10), search (7), alerts (2) and browser (7). Warm 10,000-record synthetic search p95 was 88.4 ms. Chrome checked bid layout and axe at 360, 390, 768 and 1440 pixels. Verified access denial for a second team, both unsubscribe paths, sign-out persistence, board movement, manual submission, Today, CSV and calendar. Follow [the local walkthrough](docs/bids.md) to repeat.
+
+**Delivery proof.** In an isolated test database, two searches and two identical refreshes produced one new match for the primary recipient. Mailpit captured one extension and one cancellation. Replay left three versions, one bid and zero pending reminders. A separate recipient received one daily digest. Clock tests cover Toronto DST, quiet hours, Monday scheduling, earliest mandatory visit, stale data, queued opt-out and revoked membership. Outage, lost receipt and bounce were simulated. Reviewed the rendered [message](docs/screenshots/alert-email.png), [digest](docs/screenshots/alert-digest.png) and [bid screen](docs/screenshots/bid-1440.png). The notification fixture and browser team are fictional.
+
+**Limits.** Local Mailpit only. The foreground worker must run for ongoing delivery. Receipt recovery depends on retained messages and stable batch membership. Automatic site and question dates require explicit timestamps. Verify ambiguous times with the buyer. No hosted or physical-device test, external email, bid submission or contractor outreach. Feedback from five contractors remains pending. Stage 07 has not started.
 
 ## Stage 05 evidence | PASS | 2026-12-30
 

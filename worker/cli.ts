@@ -1,3 +1,4 @@
+import { alerts } from './alerts.ts'
 import { readFile, stat } from 'node:fs/promises'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { connect } from './db.ts'
@@ -11,6 +12,7 @@ async function execute() {
   db.on('error', () => console.error('Database session lost'))
   try {
     await authorize(db)
+    if (command === 'alerts') return await alerts()
     if (command === 'status') {
       console.table(
         (
@@ -40,8 +42,9 @@ async function execute() {
       )
     } else if (['retry', 'tick', 'schedule'].includes(command)) {
       const result = await refresh(db, { source: 'canadabuys', scheduled: command !== 'retry' })
+      await alerts()
       if (!result.skipped || command !== 'schedule') console.log(result)
-    } else throw new Failure('Use status, retry, tick, schedule, reconcile or import <file.csv>')
+    } else throw new Failure('Use status, alerts, retry, tick, schedule, reconcile or import <file.csv>')
   } finally {
     await db.end()
   }

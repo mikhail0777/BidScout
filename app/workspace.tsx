@@ -1,3 +1,5 @@
+import { Bids, Alerts, Upcoming } from './bids'
+import { Bell, BriefcaseBusiness } from 'lucide-react'
 import { Today } from './today'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -271,7 +273,10 @@ function Options({ data }: { data: Data }) {
     <>
       <section className="ac-card">
         <h2>Business details</h2>
-        <p>All fields are optional. Leave anything unknown blank. Alert delivery is off.</p>
+        <p>
+          All fields are optional. Leave anything unknown blank. Manage email delivery in{' '}
+          <Link href="/app/alerts">Alerts</Link>.
+        </p>
         <form className="ac-form" action="/account" method="post">
           <Org org={org} />
           <div className="ac-grid">
@@ -403,6 +408,12 @@ export async function Profile({ view, q }: { view: string; q: Record<string, str
                 <Link href="/app/today" aria-current={view === 'today' ? 'page' : undefined}>
                   <Compass /> Today
                 </Link>
+                <Link href="/app/bids" aria-current={view === 'bids' ? 'page' : undefined}>
+                  <BriefcaseBusiness /> Bids
+                </Link>
+                <Link href="/app/alerts" aria-current={view === 'alerts' ? 'page' : undefined}>
+                  <Bell /> Alerts
+                </Link>
                 <Link href="/app/settings" aria-current={view === 'settings' ? 'page' : undefined}>
                   <Building2 /> Profile
                 </Link>
@@ -415,7 +426,12 @@ export async function Profile({ view, q }: { view: string; q: Record<string, str
         </aside>
         <div className="ac-stack">
           <Notice code={q.notice} />
-          {view === 'today' && d ? (
+          {view === 'today' && d && <Upcoming user={user} org={d.org} />}
+          {view === 'bids' && d ? (
+            <Bids user={user} org={d.org} q={q} />
+          ) : view === 'alerts' && d ? (
+            <Alerts user={user} org={d.org} />
+          ) : view === 'today' && d ? (
             !d.edit || d.profile.mode === 'Post work' ? (
               <section className="ac-card">
                 <h1>Today</h1>

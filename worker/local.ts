@@ -103,6 +103,13 @@ async function main() {
       if (!/^[a-f0-9]{64}$/.test(password)) throw Error('Invalid local password file')
       await db.query("create role bid_app login password '" + password + "'")
     }
+    if (!existsSync('.local/bid_notify'))
+      writeFileSync('.local/bid_notify', randomBytes(32).toString('hex'), { flag: 'wx' })
+    if (!(await db.query("select 1 from pg_roles where rolname='bid_notify'")).rowCount) {
+      const password = readFileSync('.local/bid_notify', 'utf8').trim()
+      if (!/^[a-f0-9]{64}$/.test(password)) throw Error('Invalid local password file')
+      await db.query("create role bid_notify login password '" + password + "'")
+    }
     await migrate(db)
     console.log((await db.query('select version(),postgis_version()')).rows[0])
   } finally {

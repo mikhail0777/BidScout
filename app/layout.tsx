@@ -1,7 +1,9 @@
+import { TrackingProvider } from './bid-controls'
 import '@fontsource-variable/source-sans-3'
 import './styles.css'
 import './responsive.css'
 import './accounts.css'
+import './bids.css'
 export const metadata = {
   referrer: 'same-origin' as const,
   title: 'BidScout · Discover opportunities',
@@ -10,7 +12,9 @@ export const metadata = {
 export default function Root({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <TrackingProvider>{children}</TrackingProvider>
+      </body>
     </html>
   )
 }

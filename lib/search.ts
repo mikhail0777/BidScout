@@ -95,19 +95,21 @@ function clean<T>(v: T): T {
     ),
   )
 }
-export async function getDetail(db: Connection, id: string): Promise<Detail | null> {
+export async function getDetail(db: Connection, id: string, includeDocs = true): Promise<Detail | null> {
   if (!uuid.test(id)) return null
   const row = (await db.query(`select ${columns},url,url_fr from bid.listings where id=$1`, [id]))
     .rows[0]
   if (!row) return null
   const text = (await db.query('select body,body_fr,lots from bid.detail_text where id=$1', [id]))
     .rows[0]
-  const docs = (
-    await db.query(
-      'select language,url,ordinal from bid.public_docs where id=$1 order by language,ordinal',
-      [id],
-    )
-  ).rows.filter((d) => safeUrl(d.url))
+  const docs = !includeDocs
+    ? []
+    : (
+        await db.query(
+          'select language,url,ordinal from bid.public_docs where id=$1 order by language,ordinal',
+          [id],
+        )
+      ).rows.filter((d) => safeUrl(d.url))
   const history = (
     await db.query(
       'select revision,amended,amendment,occurred,kind,closes from bid.public_history where id=$1 order by revision desc',
@@ -129,7 +131,7 @@ export async function getDetail(db: Connection, id: string): Promise<Detail | nu
   }
 }
 
-export async function search(db: Connection, f: Filters): Promise<Results> {
+function predicate(f: Filters) {
   const args: string[] = []
   const bind = (s: string) => '$' + args.push(s)
   const terms: Partial<Record<keyof Filters, string>> = {}
@@ -217,6 +219,18 @@ export async function search(db: Connection, f: Filters): Promise<Results> {
       .filter(([k]) => k !== ignore)
       .map(([, v]) => '(' + v + ')')
       .join(' and ') || 'true'
+  return { base, where, args, km, order, terms }
+}
+
+export async function searchIds(db: Connection, f: Filters) {
+  const { base, where, args } = predicate(f)
+  return (
+    await db.query<{ id: string }>(base + 'select id from bid.listings where ' + where(), args)
+  ).rows.map((row) => row.id)
+}
+
+export async function search(db: Connection, f: Filters) {
+  const { base, where, args, km, order, terms } = predicate(f)
   const total = Number(
     (await db.query(base + 'select count(*) from bid.listings where ' + where(), args)).rows[0].count,
   )

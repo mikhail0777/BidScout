@@ -55,7 +55,7 @@ export async function session() {
 }
 export type Account = NonNullable<Awaited<ReturnType<typeof session>>>
 let pool: Pool
-export async function transaction<T>(user: Account, run: (db: PoolClient) => Promise<T>) {
+function appPool() {
   pool ??= new Pool({
     host: '127.0.0.1',
     port: 55439,
@@ -66,7 +66,14 @@ export async function transaction<T>(user: Account, run: (db: PoolClient) => Pro
     statement_timeout: 5000,
     connectionTimeoutMillis: 3000,
   })
-  const db = await pool.connect()
+  return pool
+}
+export async function unsubscribe(code: string) {
+  if (!uuid.test(code)) throw Error('Invalid link')
+  await appPool().query('select team.opt_out($1)', [code])
+}
+export async function transaction<T>(user: Account, run: (db: PoolClient) => Promise<T>) {
+  const db = await appPool().connect()
   try {
     await db.query('begin')
     await db.query("select set_config('bid.session',$1,true)", [user.sid])

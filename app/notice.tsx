@@ -1,4 +1,5 @@
 'use client'
+import { Save } from './bid-controls'
 import { useState } from 'react'
 import Link from 'next/link'
 import {
@@ -140,7 +141,8 @@ export function Notice({ item: n, back, search }: { item: Detail; back?: Filters
             </div>
           </div>
         </div>
-        <div className="action">
+        <div className="action bm-sticky">
+          {!closed && <Save id={n.id} />}
           <a href={n.officialUrl} className="primary" target="_blank" rel="noreferrer">
             {n.direct ? 'Open official notice' : 'Find on CanadaBuys'} <ArrowUpRight />
           </a>

@@ -9,6 +9,6 @@ export default async function Page({
   searchParams: Promise<Record<string, string>>
 }) {
   const { section } = await params
-  if (!['settings', 'team', 'today'].includes(section)) notFound()
+  if (!['settings', 'team', 'today', 'bids', 'alerts'].includes(section)) notFound()
   return <Profile view={section} q={await searchParams} />
 }

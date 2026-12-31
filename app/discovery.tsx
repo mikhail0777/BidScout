@@ -1,4 +1,5 @@
 'use client'
+import { Save } from './bid-controls'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useEffect, useRef, useState, useTransition } from 'react'
@@ -197,67 +198,70 @@ function ResultCard({
   choose: () => void
 }) {
   return (
-    <Link
-      className={'result paper ' + (selected ? 'selected' : '')}
-      href={permalink(n.id) + query({ ...f, selected: undefined })}
-      prefetch={false}
-      onClick={(e) => {
-        if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return
-        if (matchMedia('(min-width: 1024px)').matches) {
-          e.preventDefault()
-          choose()
-          if (e.detail === 0)
-            document.querySelector<HTMLElement>('.preview')?.focus({ preventScroll: true })
-        } else {
-          try {
-            sessionStorage.setItem(
-              'bid-return',
-              JSON.stringify({ key: discover(f), scroll: window.scrollY }),
-            )
-          } catch {}
-        }
-      }}
-    >
-      <div className="line">
-        <span className="category" data-trade={n.trades[0]}>
-          <TradeIcon trade={n.trades[0]} />
-          {n.trades.join(' · ')}
-        </span>
-        <span className="cardSource">CanadaBuys</span>
-        <ChevronRight className="pointer" />
-      </div>
-      <h3>{n.title || n.title_fr}</h3>
-      <div className="buyertext">{n.buyer || n.buyer_fr || 'Buyer undisclosed'}</div>
-      <div className="place">
-        <MapPin />
-        <span>
-          {place(n)}{' '}
-          <span className="quality">
-            {n.quality === 'approximate'
-              ? n.km == null
-                ? '· Approx.'
-                : n.km < 1
-                  ? '· Same locality'
-                  : '· ~' + Math.round(n.km) + ' km'
-              : n.quality === 'region only'
-                ? '· Region only'
-                : n.quality === 'foreign'
-                  ? '· Abroad'
-                  : '· Needs review'}
+    <div className="bm-result">
+      <Link
+        className={'result paper ' + (selected ? 'selected' : '')}
+        href={permalink(n.id) + query({ ...f, selected: undefined })}
+        prefetch={false}
+        onClick={(e) => {
+          if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return
+          if (matchMedia('(min-width: 1024px)').matches) {
+            e.preventDefault()
+            choose()
+            if (e.detail === 0)
+              document.querySelector<HTMLElement>('.preview')?.focus({ preventScroll: true })
+          } else {
+            try {
+              sessionStorage.setItem(
+                'bid-return',
+                JSON.stringify({ key: discover(f), scroll: window.scrollY }),
+              )
+            } catch {}
+          }
+        }}
+      >
+        <div className="line">
+          <span className="category" data-trade={n.trades[0]}>
+            <TradeIcon trade={n.trades[0]} />
+            {n.trades.join(' · ')}
           </span>
-        </span>
-      </div>
-      <div className="cardend">
-        <span className={n.state === 'Open' ? 'due' + (n.soon ? ' soon' : '') : 'due muted'}>
-          <CalendarDays />
-          {n.state === 'Open' ? 'Closes' : n.state}{' '}
-          {n.closes ? day(n.closes) + ' · ' + time(n.closes) : ''}
-        </span>
-        <span>{amount(n.cents)}</span>
-      </div>
-      {f.q && <div className="match">Keyword match · {f.q}</div>}
-      <span className="sr-only">{n.kind}</span>
-    </Link>
+          <span className="cardSource">CanadaBuys</span>
+          <ChevronRight className="pointer" />
+        </div>
+        <h3>{n.title || n.title_fr}</h3>
+        <div className="buyertext">{n.buyer || n.buyer_fr || 'Buyer undisclosed'}</div>
+        <div className="place">
+          <MapPin />
+          <span>
+            {place(n)}{' '}
+            <span className="quality">
+              {n.quality === 'approximate'
+                ? n.km == null
+                  ? '· Approx.'
+                  : n.km < 1
+                    ? '· Same locality'
+                    : '· ~' + Math.round(n.km) + ' km'
+                : n.quality === 'region only'
+                  ? '· Region only'
+                  : n.quality === 'foreign'
+                    ? '· Abroad'
+                    : '· Needs review'}
+            </span>
+          </span>
+        </div>
+        <div className="cardend">
+          <span className={n.state === 'Open' ? 'due' + (n.soon ? ' soon' : '') : 'due muted'}>
+            <CalendarDays />
+            {n.state === 'Open' ? 'Closes' : n.state}{' '}
+            {n.closes ? day(n.closes) + ' · ' + time(n.closes) : ''}
+          </span>
+          <span>{amount(n.cents)}</span>
+        </div>
+        {f.q && <div className="match">Keyword match · {f.q}</div>}
+        <span className="sr-only">{n.kind}</span>
+      </Link>
+      {n.state === 'Open' && <Save id={n.id} compact />}
+    </div>
   )
 }
 export function Discovery({ f, results, health }: { f: Filters; results: Results; health: Health }) {
@@ -395,6 +399,9 @@ export function Discovery({ f, results, health }: { f: Filters; results: Results
               {f.radius ? 'Only mapped localities qualify.' : 'Unmapped locations appear last.'}
             </p>
           )}
+          <div className="bm-search">
+            <Save query={query(f)} />
+          </div>
           <div className="layout">
             <aside className="rail">
               <Panel {...panel} />

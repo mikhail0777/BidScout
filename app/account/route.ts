@@ -40,7 +40,31 @@ export async function GET(request: Request) {
         : deny()
     }
     return NextResponse.json(
-      { email: user.email, ...data },
+      {
+        email: user.email,
+        ...data,
+        bids: (await db.query('select * from team.bids where org=$1', [org])).rows,
+        tasks: (await db.query('select * from team.tasks where org=$1', [org])).rows,
+        activity: (await db.query('select * from team.activities where org=$1', [org])).rows,
+        searches: (
+          await db.query('select filters,created from team.searches where org=$1 and person=$2', [
+            org,
+            user.id,
+          ])
+        ).rows,
+        alerts: (
+          await db.query(
+            'select enabled,cadence,zone,delivery,quiet_from,quiet_to,reminders from team.preferences where org=$1 and person=$2',
+            [org, user.id],
+          )
+        ).rows,
+        consent: (
+          await db.query(
+            'select recorded,enabled,cadence,zone from team.consent where org=$1 and person=$2',
+            [org, user.id],
+          )
+        ).rows,
+      },
       { headers: { ...headers, 'Content-Disposition': 'attachment; filename="bidscout.json"' } },
     )
   }).catch(deny)
